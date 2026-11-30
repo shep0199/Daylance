@@ -151,7 +151,9 @@ The navigation is one nested block. `a` without `&` is a descendant selector (`.
 ### Validation
 The W3C validator only flags `container-type`, `container-name` and `@container`, because it hasn't caught up with container queries yet. These are supported in all modern browsers. The `-webkit-appearance` warning is the intentional iOS Safari date/time fix.
 
-## Week 12: Visual design cutting back pass
+## MTM1544 Week 12: Visual Design Cutting-Back Pass
+
+### Self-audit (done before any changes)
 
 #### 1. Squint test (hierarchy)
 I zoomed the browser out to about 25% and noted what my eye landed on first, second and third on each page, then checked if that order matched what matters most.
@@ -232,7 +234,7 @@ Removed `--size-small`, `--size-lead`, `--size-subheading`, the 1.75rem h2 and b
 | Token | Light | Dark | Used for |
 |---|---|---|---|
 | `--colour-page` | #FAF6F5 | #201D1B | Background, fields, tiles, tables, text on brand |
-| `--colour-card` | #A68E84 | #493D37 | Dashboard cards |
+| `--colour-card` | #A68E84 | #493D37 | Dashboard cards and table header |
 | `--colour-text` | #1B1F3B | #F5F0EC | Text, headings, focus, hover borders, button hover |
 | `--colour-muted` | #5E5850 | #C7BEB7 | Secondary text, placeholders, borders |
 | `--colour-brand` | #247A6D | #8DDCC8 | Buttons, links, radio, current nav, highlighted card |
@@ -252,3 +254,16 @@ Rules: text on Brand uses Page. Muted text and links are never placed on Card, b
 
 #### Spacing (5 → 5)
 Kept the Week 11 scale: 0.25, 0.5, 1, 1.5, 2.5rem.
+
+### Rebuild
+- Rebuilt style.css from the reduced set: 3 font sizes, 5 colours, 5 spacing values.
+- Removed: the Surface colour (merged into Page), the brand tint, link, brand hover, divider, field border, stripe, button text, focus and card hover colours, the table stripes, the 1.75rem h2 and both fluid heading clamps.
+- Kept the brown Card colour for the four dashboard boxes. The highlighted Recent Messages card now uses full Brand green instead of the lighter tint, so it still stands apart from the other cards without a 6th colour.
+- Text on Brand now uses Page, and in dark mode buttons are light green with dark text, so one Brand token works for buttons and links in both themes.
+- style.css went from 756 lines to 669.
+
+#### Testing
+- Light and dark mode checked at 320px, 600px and 1200px on Home, Calendar and Income.
+- 320px: the Income table still fits with no horizontal scroll.
+- 600px: "Upcoming Tasks" and "View Calendar" both wrap onto two lines because of the larger card headings, but nothing overlaps.
+- Keyboard: the focus ring shows on every link, field, button and the current nav link on Home and Calendar.
