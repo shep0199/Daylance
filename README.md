@@ -214,3 +214,42 @@ Saved in `screenshots/week-12/` before any CSS changed:
 - **Contrast:** I added tokens in Week 11 by naming every value I already had, instead of deciding how many I actually needed. That kept near-duplicates (three near-whites, 1rem/1.125rem/1.25rem) as separate decisions.
 - **Alignment:** padding was added to the nav links and table cells for click area and readability, but nothing pulled the text back onto the page's left edge.
 - **Proximity:** I used the same spacing token for inside and between groups (1rem in tiles, 1.5rem in mobile cards), and a heading margin stacks on top of the grid gap.
+
+### Reduced token set
+
+#### Font sizes (8 → 3)
+Built from the Week 12 type scale (base 1rem, ratio 1.25), one size per hierarchy level.
+
+| Token | Value | Level | Used for |
+|---|---|---|---|
+| `--size-title` | 1.953rem | Primary | Page titles |
+| `--size-heading` | 1.5625rem | Secondary | Section headings, card headings, site name |
+| `--size-body` | 1rem | Supporting | Body text, h3, intro text, tables, footer, tile details |
+
+Removed `--size-small`, `--size-lead`, `--size-subheading`, the 1.75rem h2 and both clamps. Supporting text is set apart with the muted colour instead of a smaller size.
+
+#### Colours (13 → 5)
+| Token | Light | Dark | Used for |
+|---|---|---|---|
+| `--colour-page` | #FAF6F5 | #201D1B | Page background |
+| `--colour-surface` | #FFFDF9 | #302A27 | Cards, tiles, fields, tables, text on brand |
+| `--colour-text` | #1B1F3B | #F5F0EC | Text, headings, focus, hover borders, button hover |
+| `--colour-muted` | #5E5850 | #C7BEB7 | Secondary text, placeholders, borders |
+| `--colour-brand` | #247A6D | #8DDCC8 | Buttons, links, radio, current nav, highlighted card |
+
+Merged: Link → Brand, Card hover → Text, Card → Surface, Brand tint → Brand, Brand hover → Text, Divider and Field border → Muted, Button text → Surface, Focus → Text. Removed: Stripe.
+Rule: text on a brand background uses Surface, because Text on Brand fails in dark mode (1.41:1).
+
+| Pair | Light | Dark |
+|---|---|---|
+| Text on Page | 14.98 | 14.81 |
+| Text on Surface | 15.83 | 12.49 |
+| Muted on Page | 6.55 | 9.16 |
+| Muted on Surface | 6.92 | 7.72 |
+| Brand on Page | 4.80 | 10.54 |
+| Brand on Surface | 5.07 | 8.88 |
+| Surface on Brand | 5.07 | 8.88 |
+| Surface on Text (button hover) | 15.83 | 12.49 |
+
+#### Spacing (5 → 5)
+Kept the Week 11 scale: 0.25, 0.5, 1, 1.5, 2.5rem.
