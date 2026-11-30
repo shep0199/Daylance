@@ -96,22 +96,12 @@
 :root {
     color-scheme: light dark;
 
-    /* Colour, named for purpose (same order as the palette table) */
+    /* Colour: 5 tokens, named for purpose (Week 12 reduced set) */
     --colour-page: #FAF6F5;
-    --colour-card: #A68E84;
-    --colour-brand-tint: #6ABAAE;
-    --colour-brand: #247A6D;
-    --colour-link: #247A6D;
-    --colour-brand-hover: #1B6056;
+    --colour-surface: #FFFDF9;
     --colour-text: #1B1F3B;
     --colour-muted: #5E5850;
-    --colour-surface: #FFFDF9;
-    --colour-divider: #DED8CE;
-    --colour-border: #7C756B;
-    --colour-stripe: #F6F2EB;
-    --colour-on-brand: #FFFFFF;
-    --colour-focus: #6C3205;
-    --colour-card-hover: var(--colour-text);
+    --colour-brand: #247A6D;
 
     /* Spacing, on a consistent scale */
     --space-xs: 0.25rem;
@@ -143,17 +133,10 @@
 @media (prefers-color-scheme: dark) {
     :root {
         --colour-page: #201D1B;
-        --colour-card: #493D37;
-        --colour-brand-tint: #294C45;
-        --colour-link: #8DDCC8;
+        --colour-surface: #302A27;
         --colour-text: #F5F0EC;
         --colour-muted: #C7BEB7;
-        --colour-surface: #302A27;
-        --colour-divider: #5C514B;
-        --colour-border: #A99B91;
-        --colour-stripe: #39312D;
-        --colour-focus: #F5BF76;
-        --colour-card-hover: var(--colour-link);
+        --colour-brand: #8DDCC8;
     }
 }
 
@@ -205,7 +188,7 @@ p {
 }
 
 a {
-    color: var(--colour-link);
+    color: var(--colour-brand);
 }
 
 /* Responsive images */
@@ -245,7 +228,7 @@ main>section+.cards {
     align-items: flex-start;
     gap: var(--space-sm);
     padding: var(--space-md) 0;
-    border-bottom: var(--border-width) solid var(--colour-divider);
+    border-bottom: var(--border-width) solid var(--colour-muted);
 }
 
 /* Fluid font size: grows with the screen, never smaller than 1.75rem or bigger than 2.75rem */
@@ -278,12 +261,14 @@ main>section+.cards {
         /* Hover and keyboard focus on the link itself */
         &:hover,
         &:focus-visible {
-            background-color: var(--colour-brand-tint);
+            background-color: var(--colour-brand);
+            color: var(--colour-surface);
         }
 
         /* Highlights the current page */
         &[aria-current="page"] {
-            background-color: var(--colour-brand-tint);
+            background-color: var(--colour-brand);
+            color: var(--colour-surface);
             font-weight: 700;
         }
     }
@@ -329,14 +314,14 @@ main>section+.cards {
     gap: var(--space-lg);
 }
 
-/* Each card is a container, so its layout can react to its own width. On phones, 
-cards have a thin divider border; on desktop the border is transparent until hover. */
+/* Each card is a container, so its layout can react to its own width. Cards always keep a thin 
+muted border, because Surface and Page are too close in colour to separate on their own. */
 .card {
-    --card-background: var(--colour-card);
+    --card-background: var(--colour-surface);
 
     padding: var(--space-lg);
     background-color: var(--card-background);
-    border: var(--border-width-strong) solid var(--colour-divider);
+    border: var(--border-width) solid var(--colour-muted);
     border-radius: var(--radius-card);
     container-type: inline-size;
     container-name: card;
@@ -347,16 +332,17 @@ cards have a thin divider border; on desktop the border is transparent until hov
    var() is resolved on each element using that element's own
    value of the variable. .card-highlight has the same specificity
    as .card and comes later, so on a highlighted card
-   --card-background becomes the brand tint. The background-color
+   --card-background becomes the brand colour. The background-color
    property is never redeclared, only the variable changes. */
 .card-highlight {
-    --card-background: var(--colour-brand-tint);
+    --card-background: var(--colour-brand);
+    color: var(--colour-surface);
 }
 
 /* Hover and focus states on the cards */
 .card:hover,
 .card:focus-within {
-    border-color: var(--colour-card-hover);
+    border-color: var(--colour-text);
 }
 
 /* Card heading on the left, link (like "View all") on the right */
@@ -396,7 +382,7 @@ cards have a thin divider border; on desktop the border is transparent until hov
     height: 2.5rem;
     flex-shrink: 0;
     background-color: var(--colour-page);
-    border: var(--border-width) solid var(--colour-divider);
+    border: var(--border-width) solid var(--colour-muted);
     border-radius: var(--radius-icon);
 }
 
@@ -432,7 +418,7 @@ cards have a thin divider border; on desktop the border is transparent until hov
     margin-bottom: var(--space-md);
     padding: var(--space-md);
     background-color: var(--colour-surface);
-    border: var(--border-width) solid var(--colour-divider);
+    border: var(--border-width) solid var(--colour-muted);
     border-radius: var(--radius-tile);
 }
 
@@ -466,7 +452,7 @@ cards have a thin divider border; on desktop the border is transparent until hov
     text-align: center;
     padding: var(--space-xl) var(--space-md);
     background-color: var(--colour-surface);
-    border: var(--border-width-strong) dashed var(--colour-border);
+    border: var(--border-width-strong) dashed var(--colour-muted);
     border-radius: var(--radius-card);
 }
 
@@ -486,7 +472,7 @@ cards have a thin divider border; on desktop the border is transparent until hov
     max-width: 40rem;
     padding: var(--space-lg) var(--space-md);
     background-color: var(--colour-surface);
-    border: var(--border-width) solid var(--colour-divider);
+    border: var(--border-width) solid var(--colour-muted);
     border-radius: var(--radius-card);
 }
 
@@ -522,7 +508,7 @@ form textarea {
     min-width: 0;
     padding: var(--space-sm) var(--space-md);
     background-color: var(--colour-surface);
-    border: var(--border-width) solid var(--colour-border);
+    border: var(--border-width) solid var(--colour-muted);
     border-radius: var(--radius-control);
 }
 
@@ -555,7 +541,7 @@ fieldset {
     margin: 0;
     padding: var(--space-md);
     background-color: var(--colour-surface);
-    border: var(--border-width) solid var(--colour-border);
+    border: var(--border-width) solid var(--colour-muted);
     border-radius: var(--radius-control);
 }
 
@@ -573,14 +559,14 @@ fieldset input[type="radio"] {
     width: 1.25rem;
     height: 1.25rem;
     margin: 0;
-    accent-color: var(--colour-link);
+    accent-color: var(--colour-brand);
 }
 
 /* Form buttons */
 button {
     padding: var(--space-md) var(--space-lg);
     background-color: var(--colour-brand);
-    color: var(--colour-on-brand);
+    color: var(--colour-surface);
     font-weight: 600;
     border: 0;
     border-radius: var(--radius-control);
@@ -590,7 +576,7 @@ button {
 /* Button interactions */
 button:hover,
 button:focus-visible {
-    background-color: var(--colour-brand-hover);
+    background-color: var(--colour-text);
 }
 
 /* Tables */
@@ -617,12 +603,7 @@ caption {
 }
 
 thead th {
-    background-color: var(--colour-card);
     border-bottom: var(--border-width-strong) solid var(--colour-text);
-}
-
-tbody tr:nth-child(even) {
-    background-color: var(--colour-stripe);
 }
 
 tfoot th,
@@ -635,7 +616,7 @@ tfoot td {
 
 footer {
     padding: var(--space-lg) 0;
-    border-top: var(--border-width) solid var(--colour-divider);
+    border-top: var(--border-width) solid var(--colour-muted);
     color: var(--colour-muted);
     font-size: var(--size-small);
 }
@@ -676,7 +657,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-    outline: var(--focus-width) solid var(--colour-focus);
+    outline: var(--focus-width) solid var(--colour-text);
     outline-offset: var(--focus-width);
 }
 
@@ -719,7 +700,6 @@ textarea:focus-visible {
     .card {
         min-height: 12.5rem;
         padding: var(--space-lg) var(--space-xl);
-        border-color: transparent;
         border-radius: var(--radius-card-large);
     }
 }
