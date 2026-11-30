@@ -208,3 +208,9 @@ Saved in `screenshots/week-12/` before any CSS changed:
 - `before-alignment-header.png`: mobile header, name and nav on different edges
 - `before-alignment-table.png`: table caption off the column edge
 - `before-proximity-content.png`: "Upcoming Posts" heading floating from its tiles
+
+#### Root causes
+- **Hierarchy:** my heading sizes were picked one element at a time instead of from one scale, so page titles, the site name and section headings ended up too close in size. The h1 fix from Nov 15 was only applied to 3 of 6 pages, so the site name is still the h1 on Messages, Content and Result.
+- **Contrast:** I added tokens in Week 11 by naming every value I already had, instead of deciding how many I actually needed. That kept near-duplicates (three near-whites, 1rem/1.125rem/1.25rem) as separate decisions.
+- **Alignment:** padding was added to the nav links and table cells for click area and readability, but nothing pulled the text back onto the page's left edge.
+- **Proximity:** I used the same spacing token for inside and between groups (1rem in tiles, 1.5rem in mobile cards), and a heading margin stacks on top of the grid gap.
