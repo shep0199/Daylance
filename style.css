@@ -98,7 +98,7 @@
 
     /* Colour: 5 tokens, named for purpose (Week 12 reduced set) */
     --colour-page: #FAF6F5;
-    --colour-surface: #FFFDF9;
+    --colour-card: #A68E84;
     --colour-text: #1B1F3B;
     --colour-muted: #5E5850;
     --colour-brand: #247A6D;
@@ -118,11 +118,10 @@
     --radius-icon: 8px;
     --radius-avatar: 50%;
 
-    /* Type sizes */
-    --size-small: 0.875rem;
+    /* Type sizes: Week 12 type scale, base 1rem, ratio 1.25 */
     --size-body: 1rem;
-    --size-lead: 1.125rem;
-    --size-subheading: 1.25rem;
+    --size-heading: 1.5625rem;
+    --size-title: 1.953rem;
 
     /* Border widths */
     --border-width: 1px;
@@ -133,7 +132,7 @@
 @media (prefers-color-scheme: dark) {
     :root {
         --colour-page: #201D1B;
-        --colour-surface: #302A27;
+        --colour-card: #493D37;
         --colour-text: #F5F0EC;
         --colour-muted: #C7BEB7;
         --colour-brand: #8DDCC8;
@@ -171,14 +170,15 @@ h4 {
     margin: 0 0 var(--space-sm);
 }
 
+h1 {
+    font-size: var(--size-title);
+}
+
 h2 {
-    font-size: 1.75rem;
+    font-size: var(--size-heading);
 }
 
-h3 {
-    font-size: var(--size-subheading);
-}
-
+h3,
 h4 {
     font-size: var(--size-body);
 }
@@ -231,10 +231,10 @@ main>section+.cards {
     border-bottom: var(--border-width) solid var(--colour-muted);
 }
 
-/* Fluid font size: grows with the screen, never smaller than 1.75rem or bigger than 2.75rem */
+/* Site name sits one level below the page title */
 .site-header h1,
 .site-name {
-    font-size: clamp(1.75rem, 1rem + 3vw, 2.75rem);
+    font-size: var(--size-heading);
     font-weight: 800;
     margin: 0;
 }
@@ -262,13 +262,13 @@ main>section+.cards {
         &:hover,
         &:focus-visible {
             background-color: var(--colour-brand);
-            color: var(--colour-surface);
+            color: var(--colour-page);
         }
 
         /* Highlights the current page */
         &[aria-current="page"] {
             background-color: var(--colour-brand);
-            color: var(--colour-surface);
+            color: var(--colour-page);
             font-weight: 700;
         }
     }
@@ -296,13 +296,11 @@ main>section+.cards {
 }
 
 #welcome h1 {
-    font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
     font-weight: 800;
 }
 
 #welcome p {
     color: var(--colour-muted);
-    font-size: var(--size-subheading);
 }
 
 /* Card row */
@@ -314,14 +312,14 @@ main>section+.cards {
     gap: var(--space-lg);
 }
 
-/* Each card is a container, so its layout can react to its own width. Cards always keep a thin 
-muted border, because Surface and Page are too close in colour to separate on their own. */
+/* Each card is a container, so its layout can react to its own width. On phones,
+cards have a thin muted border; on desktop the border is transparent until hover. */
 .card {
-    --card-background: var(--colour-surface);
+    --card-background: var(--colour-card);
 
     padding: var(--space-lg);
     background-color: var(--card-background);
-    border: var(--border-width) solid var(--colour-muted);
+    border: var(--border-width-strong) solid var(--colour-muted);
     border-radius: var(--radius-card);
     container-type: inline-size;
     container-name: card;
@@ -336,7 +334,7 @@ muted border, because Surface and Page are too close in colour to separate on th
    property is never redeclared, only the variable changes. */
 .card-highlight {
     --card-background: var(--colour-brand);
-    color: var(--colour-surface);
+    color: var(--colour-page);
 }
 
 /* Hover and focus states on the cards */
@@ -355,12 +353,10 @@ muted border, because Surface and Page are too close in colour to separate on th
 
 .card-inner h2 {
     margin: 0;
-    font-size: var(--size-subheading);
 }
 
 .card-inner>a {
     color: var(--colour-text);
-    font-size: var(--size-small);
 }
 
 /* Responsive layout observation: At approximately 528px, the navigation becomes cramped as the site name and links sit too close together. The cards wrap into a single column as intended. */
@@ -388,7 +384,6 @@ muted border, because Surface and Page are too close in colour to separate on th
 
 #messages h3 {
     margin: 0;
-    font-size: var(--size-body);
 }
 
 /* Inner pages */
@@ -399,7 +394,6 @@ muted border, because Surface and Page are too close in colour to separate on th
 #income-intro p,
 #content-intro p {
     color: var(--colour-muted);
-    font-size: var(--size-lead);
 }
 
 /* Keep lines of text readable on wide screens */
@@ -417,7 +411,7 @@ muted border, because Surface and Page are too close in colour to separate on th
 #upcoming-content article {
     margin-bottom: var(--space-md);
     padding: var(--space-md);
-    background-color: var(--colour-surface);
+    background-color: var(--colour-page);
     border: var(--border-width) solid var(--colour-muted);
     border-radius: var(--radius-tile);
 }
@@ -425,7 +419,6 @@ muted border, because Surface and Page are too close in colour to separate on th
 #inbox article p:last-child,
 #upcoming-content article p:last-child {
     color: var(--colour-muted);
-    font-size: var(--size-small);
     margin-bottom: 0;
 }
 
@@ -451,7 +444,7 @@ muted border, because Surface and Page are too close in colour to separate on th
     align-items: center;
     text-align: center;
     padding: var(--space-xl) var(--space-md);
-    background-color: var(--colour-surface);
+    background-color: var(--colour-page);
     border: var(--border-width-strong) dashed var(--colour-muted);
     border-radius: var(--radius-card);
 }
@@ -471,7 +464,7 @@ muted border, because Surface and Page are too close in colour to separate on th
 #results {
     max-width: 40rem;
     padding: var(--space-lg) var(--space-md);
-    background-color: var(--colour-surface);
+    background-color: var(--colour-page);
     border: var(--border-width) solid var(--colour-muted);
     border-radius: var(--radius-card);
 }
@@ -507,7 +500,7 @@ form textarea {
     width: 100%;
     min-width: 0;
     padding: var(--space-sm) var(--space-md);
-    background-color: var(--colour-surface);
+    background-color: var(--colour-page);
     border: var(--border-width) solid var(--colour-muted);
     border-radius: var(--radius-control);
 }
@@ -540,7 +533,7 @@ fieldset {
     gap: var(--space-sm);
     margin: 0;
     padding: var(--space-md);
-    background-color: var(--colour-surface);
+    background-color: var(--colour-page);
     border: var(--border-width) solid var(--colour-muted);
     border-radius: var(--radius-control);
 }
@@ -566,7 +559,7 @@ fieldset input[type="radio"] {
 button {
     padding: var(--space-md) var(--space-lg);
     background-color: var(--colour-brand);
-    color: var(--colour-surface);
+    color: var(--colour-page);
     font-weight: 600;
     border: 0;
     border-radius: var(--radius-control);
@@ -585,8 +578,7 @@ button:focus-visible {
 table {
     width: 100%;
     border-collapse: collapse;
-    background-color: var(--colour-surface);
-    font-size: var(--size-small);
+    background-color: var(--colour-page);
 }
 
 caption,
@@ -604,6 +596,7 @@ caption {
 
 thead th {
     border-bottom: var(--border-width-strong) solid var(--colour-text);
+    background-color: var(--colour-card);
 }
 
 tfoot th,
@@ -618,7 +611,6 @@ footer {
     padding: var(--space-lg) 0;
     border-top: var(--border-width) solid var(--colour-muted);
     color: var(--colour-muted);
-    font-size: var(--size-small);
 }
 
 /* Accessibility */
@@ -629,7 +621,7 @@ footer {
     top: -100px;
     left: 0;
     z-index: 100;
-    background-color: var(--colour-surface);
+    background-color: var(--colour-page);
     color: var(--colour-text);
     padding: var(--space-sm) var(--space-md);
 }
@@ -701,6 +693,7 @@ textarea:focus-visible {
         min-height: 12.5rem;
         padding: var(--space-lg) var(--space-xl);
         border-radius: var(--radius-card-large);
+        border-color: transparent;
     }
 }
 

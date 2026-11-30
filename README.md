@@ -231,25 +231,24 @@ Removed `--size-small`, `--size-lead`, `--size-subheading`, the 1.75rem h2 and b
 #### Colours (13 → 5)
 | Token | Light | Dark | Used for |
 |---|---|---|---|
-| `--colour-page` | #FAF6F5 | #201D1B | Page background |
-| `--colour-surface` | #FFFDF9 | #302A27 | Cards, tiles, fields, tables, text on brand |
+| `--colour-page` | #FAF6F5 | #201D1B | Background, fields, tiles, tables, text on brand |
+| `--colour-card` | #A68E84 | #493D37 | Dashboard cards |
 | `--colour-text` | #1B1F3B | #F5F0EC | Text, headings, focus, hover borders, button hover |
 | `--colour-muted` | #5E5850 | #C7BEB7 | Secondary text, placeholders, borders |
 | `--colour-brand` | #247A6D | #8DDCC8 | Buttons, links, radio, current nav, highlighted card |
 
-Merged: Link → Brand, Card hover → Text, Card → Surface, Brand tint → Brand, Brand hover → Text, Divider and Field border → Muted, Button text → Surface, Focus → Text. Removed: Stripe.
-Rule: text on a brand background uses Surface, because Text on Brand fails in dark mode (1.41:1).
+Merged: Surface → Page (near-duplicate whites), Link → Brand, Card hover → Text, Brand tint → Brand, Brand hover → Text, Divider and Field border → Muted, Button text → Page, Focus → Text. Removed: Stripe.
+Kept the brown Card colour so the four dashboard boxes stay part of the design, with the highlighted card in Brand so it still stands apart.
+Rules: text on Brand uses Page. Muted text and links are never placed on Card, because they fail there.
 
 | Pair | Light | Dark |
 |---|---|---|
 | Text on Page | 14.98 | 14.81 |
-| Text on Surface | 15.83 | 12.49 |
+| Text on Card | 5.23 | 9.25 |
 | Muted on Page | 6.55 | 9.16 |
-| Muted on Surface | 6.92 | 7.72 |
 | Brand on Page | 4.80 | 10.54 |
-| Brand on Surface | 5.07 | 8.88 |
-| Surface on Brand | 5.07 | 8.88 |
-| Surface on Text (button hover) | 15.83 | 12.49 |
+| Page on Brand | 4.80 | 10.54 |
+| Page on Text (button hover) | 14.98 | 14.81 |
 
 #### Spacing (5 → 5)
 Kept the Week 11 scale: 0.25, 0.5, 1, 1.5, 2.5rem.
