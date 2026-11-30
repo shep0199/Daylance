@@ -150,3 +150,61 @@ The navigation is one nested block. `a` without `&` is a descendant selector (`.
 
 ### Validation
 The W3C validator only flags `container-type`, `container-name` and `@container`, because it hasn't caught up with container queries yet. These are supported in all modern browsers. The `-webkit-appearance` warning is the intentional iOS Safari date/time fix.
+
+## Week 12: Visual design cutting back pass
+
+#### 1. Squint test (hierarchy)
+I zoomed the browser out to about 25% and noted what my eye landed on first, second and third on each page, then checked if that order matched what matters most.
+
+- **Home:** I notice the teal Recent Messages card first, then the brown cards as one block, then "Daylance" and "Dashboard" together. The teal card standing out is intended, because it's my highlighted card variant. The problem is that "Daylance" and "Dashboard" are the same size and weight, so there's no single primary heading. The card headings are also so small that the empty coloured boxes outrank the words inside them.
+
+- **Calendar:** I notice the "Add to Calendar" button first, then the brown table header, then the form as one block. The button standing out works because it's the main action on the page. The problem is that the page title "Calendar" barely registers. It's smaller than the site name and close to the size of the section headings "Add an Event" and "Your Week". The brown table header also gets noticed before the "Your Week" heading and the events themselves.
+
+- **Messages:** I notice the "Send Message" button first, then the Recent Messages tiles, then the form. Both work, since the button is the main action and the tiles group each message clearly. The problem is that the page title "Messages" looks identical to the section headings "Recent Messages" and "Send a Message", because it's an h2 here. The site name is still the h1 on Messages, Content and Result, so "Daylance" outranks the page topic.
+
+**Overall:** my main actions (buttons) and highlighted card are ranked correctly, but my page titles are not. Across the site the page title is either tied with the site name or the same size as section headings, so pages don't have a clear primary level.
+
+#### 2. Near-duplicates (contrast)
+I searched style.css for every font-size, font-weight, colour and border-radius value and looked for ones that are almost the same but not quite. These read as mistakes rather than deliberate choices.
+
+- **Type sizes:** 1rem (body), 1.125rem (lead) and 1.25rem (subheading) are only 2px apart, so the difference between them is too timid to notice. The welcome paragraph on Home uses 1.25rem, but the intro paragraphs on the inner pages use 1.125rem, even though both do the same job (intro text under the page title).
+- **h1 sizes:** there are two different `clamp()` values for big headings: `clamp(1.75rem, 1rem + 3vw, 2.75rem)` on the site name and `clamp(2rem, 1.5rem + 2vw, 2.75rem)` on "Dashboard". They end at the same size, so they compete. The h1 on Calendar and Income has no size set at all, so it uses the browser default. That's three different h1 styles.
+- **Font weights:** 600, 700 and 800 are all in use. 600 (labels, legend, caption, buttons) and 700 (current nav link, table totals) are hard to tell apart.
+- **Colours:** Page `#FAF6F5`, Surface `#FFFDF9` and Stripe `#F6F2EB` are three near-identical whites. Link and Brand are the same hex (`#247A6D`) in light mode, and Card hover is just a copy of Text, so some of my tokens aren't separate decisions.
+- **Border radius:** 8px (icon), 10px (control) and 14px (tile) are near-duplicates, and so are 20px (card) and 32px (large card).
+
+#### 3. Misaligned edges (alignment)
+I imagined vertical lines down each page and used the DevTools element overlay to check where text actually starts.
+
+- **Mobile header (under 720px):** when the header stacks, "Daylance" sits on the left edge of the page, but the text of the first nav link ("Home") starts 1rem in, because the links have `padding: var(--space-sm) var(--space-md)`. The two lines of the header don't share an edge.
+- **Table caption (Calendar and Income):** the caption has `padding-left: 0`, but the table cells have 0.5rem of padding, so the caption text and the column text sit on two different edges.
+- **What's working:** the welcome section, page headings, intro text, forms and cards all line up on the same left edge. Centring is only used on the short empty-state message on Content, which is the right place for it.
+
+#### 4. Grouping via spacing (proximity)
+I checked the space inside each group against the space between groups, using the margin, padding and gap overlays in DevTools.
+
+- **Content page, "Upcoming Posts":** the heading is a grid item, so it gets the 1rem grid gap plus its own 0.5rem bottom margin. The heading ends up 1.5rem from its tiles while the tiles are only 1rem apart, so the heading floats away from the group it labels.
+- **Message and post tiles (Messages and Content):** each tile has 1rem of padding inside and 1rem of space between tiles. The space inside equals the space outside, so the tiles don't separate as strongly as they should.
+- **Dashboard cards on mobile:** 1.5rem of padding inside each card and a 1.5rem gap between cards, the same problem.
+- **What's working:** form labels sit 0.25rem from their input and 1rem from the next field, so each label clearly belongs to its own field. Sections are separated by 2.5rem, which is bigger than any space inside them.
+
+#### 5. Decision count
+I counted every distinct value currently in use in style.css.
+
+| Category | Before | Values | Target |
+|---|---|---|---|
+| Font sizes | 8 | 0.875rem, 1rem, 1.125rem, 1.25rem, 1.75rem, two different h1 clamps, browser-default h1 | ~3 |
+| Colours | 13 distinct (15 tokens) in light theme | Page, Card, Brand tint, Brand/Link, Brand hover, Text/Card hover, Muted, Surface, Divider, Field border, Stripe, Button text, Focus | 4-5 |
+| Spacing | 5 | 0.25, 0.5, 1, 1.5, 2.5rem | ~5 |
+| Font weights | 4 | 400, 600, 700, 800 | not required |
+| Border radius | 6 | 8px, 10px, 14px, 20px, 32px, 50% | not required |
+
+Spacing is already on target from Week 11. Font sizes and colours are where most of the reduction needs to happen.
+
+#### Before screenshots
+Saved in `screenshots/week-12/` before any CSS changed:
+- `before-hierarchy-home.png`: site name and "Dashboard" competing
+- `before-hierarchy-messages.png`: page title same size as section headings
+- `before-alignment-header.png`: mobile header, name and nav on different edges
+- `before-alignment-table.png`: table caption off the column edge
+- `before-proximity-content.png`: "Upcoming Posts" heading floating from its tiles
