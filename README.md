@@ -267,3 +267,31 @@ Kept the Week 11 scale: 0.25, 0.5, 1, 1.5, 2.5rem.
 - 320px: the Income table still fits with no horizontal scroll.
 - 600px: "Upcoming Tasks" and "View Calendar" both wrap onto two lines because of the larger card headings, but nothing overlaps.
 - Keyboard: the focus ring shows on every link, field, button and the current nav link on Home and Calendar.
+
+### Documented fixes
+
+#### Fix 1: Hierarchy (page titles)
+- **Audit finding:** on Messages, Content and Result, the page title was an h2, so it looked the same as section headings, and the site name was the h1.
+- **Root cause:** the Nov 15 heading fix was only applied to 3 of 6 pages.
+- **Fix:** changed the site name to `<p class="site-name">` and the page title to `<h1>` on all 3 pages, and removed the unused `.site-header h1` selector. Page titles now use `--size-title`, one level above section headings.
+
+Before: ![Messages before](screenshots/week-12/before-hierarchy-messages.png)
+After: ![Messages after](screenshots/week-12/after-hierarchy-messages.png)
+
+(The Home page tie between "Daylance" and "Dashboard" was already fixed by the rebuild, since the site name now uses `--size-heading`.)
+
+#### Fix 2: Alignment (mobile header)
+- **Audit finding:** at 375px, "Home" started 1rem in from "Daylance".
+- **Root cause:** the nav links have 1rem of side padding for click area, but nothing pulled the text back onto the page edge.
+- **Fix:** `.nav-list { margin: 0 calc(var(--space-md) * -1); }` pulls the list out by the link padding, so the text lines up with "Daylance" on mobile and the header line's right end on desktop. The links keep their padding for tapping.
+
+Before: ![Header before](screenshots/week-12/before-alignment-header.png)
+After: ![Header after](screenshots/week-12/after-alignment-header.png)
+
+#### Fix 3: Proximity (Upcoming Posts)
+- **Audit finding:** the "Upcoming Posts" heading sat 1.5rem from its tiles, but the tiles were only 1rem apart.
+- **Root cause:** the heading's 0.5rem margin stacked on top of the 1rem grid gap.
+- **Fix:** `margin-bottom: calc(var(--space-sm) * -1)` on the heading cancels half the gap, so it sits 0.5rem from its tiles, matching every other heading on the site.
+
+Before: ![Upcoming Posts before](screenshots/week-12/before-proximity-content.png)
+After: ![Upcoming Posts after](screenshots/week-12/after-proximity-content.png)
