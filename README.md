@@ -295,3 +295,12 @@ After: ![Header after](screenshots/week-12/after-alignment-header.png)
 
 Before: ![Upcoming Posts before](screenshots/week-12/before-proximity-content.png)
 After: ![Upcoming Posts after](screenshots/week-12/after-proximity-content.png)
+
+## MTM1511 Week 12: Code Quality and Validation
+
+### Page validated
+- calendar.html: the most complex page on the site (about 257 lines). It holds both the Week 7 Add an Event form and the upcoming events table.
+
+### First validation run
+- Tool: W3C Markup Validation Service, Validate by File Upload
+- Result: 0 errors, 0 warnings. The page was already clean from the Week 11 SEO pass, so no markup fixes were needed.
