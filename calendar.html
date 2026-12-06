@@ -50,20 +50,23 @@
 </head>
 
 <body>
-    <!-- Accessibility: Skip navigation to main content -->
+    <!-- ===== Skip link ===== -->
+    <!-- First focusable element, so keyboard users can jump past the nav to the page content -->
     <a href="#main-content" class="skip-link">
         Skip to main content
     </a>
 
-    <!-- Wrapper: holds all page content -->
+    <!-- ===== Page wrapper ===== -->
+    <!-- Grid with header, main and footer rows, so the footer stays at the bottom of short pages -->
     <div class="wrapper">
 
-        <!-- Header: Daylance branding and website navigation -->
-
+        <!-- ===== Site header ===== -->
         <header class="site-header">
+            <!-- Site name is a <p>, not an <h1>, so the page's only <h1> can describe this page -->
             <p class="site-name">Daylance</p>
 
-            <!-- Main navigation: one link for each page in the site map -->
+            <!-- ===== Main navigation ===== -->
+            <!-- One link per page in the site map. aria-current marks the page you're on -->
             <nav aria-label="Main">
                 <ul class="nav-list">
                     <li><a href="index.html">Home</a></li>
