@@ -304,3 +304,9 @@ After: ![Upcoming Posts after](screenshots/week-12/after-proximity-content.png)
 ### First validation run
 - Tool: W3C Markup Validation Service, Validated
 - Result: 0 errors, 0 warnings. The page was already clean from the Week 11 SEO pass, so no markup fixes were needed.
+
+### Comments
+- Added section markers in the course format (`<!-- ===== Label ===== -->`) to every major region of calendar.html: skip link, page wrapper, site header, main navigation, main content, calendar intro, Add an Event form, Your Week table and site footer.
+- Added end markers to the long regions (page wrapper, main content, form and table) so it's clear where each one closes.
+- Rewrote comments that only named the element (like "Intro" and "Wrapper: holds all page content") so they explain why the code is there.
+- Kept the existing why comments: why the form uses post, why two table cells use colspan, and why the table holds sample rows.
