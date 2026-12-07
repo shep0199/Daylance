@@ -316,3 +316,6 @@ After: ![Upcoming Posts after](screenshots/week-12/after-proximity-content.png)
 - **Elements panel:** expanded every level from body down. Nesting matches the plan: skip link, then the wrapper holding the header (site name and nav), main (intro, form and table sections) and footer. The table has caption, thead, tbody and tfoot in order. No nesting problems found. The data-new-gr-c-s-check-loaded attribute on body comes from my Grammarly extension, and the "Code injected by live-server" comment and script at the end of body come from the VS Code Live Server extension. Neither is in my code.
 - **Console:** found a red 404 error for favicon.ico. The browser requests a tab icon automatically, and the site has no logo yet. Fixed by adding an empty icon link (href="data:,") to all 6 pages, to be replaced with the real logo later. After a hard refresh, the Console shows no errors.
 
+### Final validation run
+- Tool: W3C Markup Validation Service, Validate by URI (live GitHub Pages URL)
+- Result: 0 errors, 0 warnings after the comment and favicon changes.
