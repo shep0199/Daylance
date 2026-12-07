@@ -310,3 +310,9 @@ After: ![Upcoming Posts after](screenshots/week-12/after-proximity-content.png)
 - Added end markers to the long regions (page wrapper, main content, form and table) so it's clear where each one closes.
 - Rewrote comments that only named the element (like "Intro" and "Wrapper: holds all page content") so they explain why the code is there.
 - Kept the existing why comments: why the form uses post, why two table cells use colspan, and why the table holds sample rows.
+
+### Dev tools check
+- Inspected calendar.html in Chrome DevTools (Live Server).
+- **Elements panel:** expanded every level from body down. Nesting matches the plan: skip link, then the wrapper holding the header (site name and nav), main (intro, form and table sections) and footer. The table has caption, thead, tbody and tfoot in order. No nesting problems found. The data-new-gr-c-s-check-loaded attribute on body comes from my Grammarly extension, and the "Code injected by live-server" comment and script at the end of body come from the VS Code Live Server extension. Neither is in my code.
+- **Console:** found a red 404 error for favicon.ico. The browser requests a tab icon automatically, and the site has no logo yet. Fixed by adding an empty icon link (href="data:,") to all 6 pages, to be replaced with the real logo later. After a hard refresh, the Console shows no errors.
+
