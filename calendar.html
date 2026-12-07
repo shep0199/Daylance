@@ -78,10 +78,11 @@
             </nav>
         </header>
 
-        <!-- Main: Calendar page content -->
+        <!-- ===== Main content ===== -->
+        <!-- tabindex="-1" lets the skip link move keyboard focus here -->
         <main id="main-content" tabindex="-1">
 
-            <!-- Intro -->
+            <!-- ===== Calendar intro ===== -->
             <section id="calendar-intro">
                 <h1>Calendar</h1>
                 <p>Add your shoots, edits, meetings, and deadlines so your whole week is in one place.
@@ -89,11 +90,14 @@
                     then schedule the finished post in your <a href="content.html">upcoming content plan</a>.</p>
             </section>
 
-            <!-- Form: freelancer adds an event to their calendar -->
+            <!-- ===== Add an Event form ===== -->
             <section id="add-event">
                 <h2>Add an Event</h2>
 
-                <!--I used post because the form creates new data (a calendar event) and includes private details like client names and notes. get would put all of that in the URL, where it’s visible, saved in history, and could be resubmitted by accident. get is only for forms that retrieve data, like search-->
+                <!-- Why post, not get: this form creates new data (a calendar event) and sends
+                     private details like client names and notes. get would put all of that in
+                     the URL, where it's visible, saved in history and easy to resubmit by accident.
+                     get is only for forms that look data up, like a search. -->
 
                 <form action="result.html" method="post">
                     <div>
@@ -164,9 +168,10 @@
                 </form>
                 <p>After you add an event, you'll see a <a href="result.html">submission confirmation page</a>.</p>
             </section>
+            <!-- End Add an Event form -->
 
-            <!-- Table: the freelancer's upcoming events -->
-            <!-- Sample entries: shows what saved events will look like. Real saving needs JavaScript, added later. -->
+            <!-- ===== Your Week table ===== -->
+            <!-- Sample rows show what saved events will look like. Saving real events needs JavaScript, added later -->
             <section id="upcoming-events">
                 <h2>Your Week</h2>
 
@@ -210,17 +215,18 @@
 
                 </table>
             </section>
-
+            <!-- End Week table -->
 
         </main>
+        <!-- End main content -->
 
-        <!-- Footer: Website information -->
+        <!-- ===== Site footer ===== -->
         <footer>
             <p>&copy; 2026 Daylance. All rights reserved.</p>
         </footer>
-        <!-- Closes Wrapper -->
 
     </div>
+    <!-- End page wrapper -->
 
 </body>
 
