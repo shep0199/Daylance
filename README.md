@@ -374,3 +374,20 @@ Checked every :hover rule in style.css for a matching keyboard state.
 - **Reduce motion ON** (macOS System Settings > Accessibility > Display): cards change border and shadow instantly with no lift, nav links and buttons change colour with no fade, and the skip link appears instantly.
 - **Reduce motion OFF:** the card lift, colour fades and skip link slide all came back.
 
+### Cutting-back pass
+Checked every transition against the brief: does it show a state change, a response to input, or where something went?
+
+| Transition | Communicates |
+|---|---|
+| Plain links: colour and underline | Response to hover and focus |
+| Nav links: background and colour | Response to hover and focus |
+| Buttons: background | Response to hover and focus |
+| Cards: lift, shadow and border | Response to hover and focus |
+| Skip link: slide down | Where it came from |
+
+- No keyframe animations, nothing animates on page load, and nothing moves unless the visitor causes it, so nothing needed to be removed.
+- Judgment call: three dashboard cards (November 2026, To Do List, Quick Actions) don't contain links yet, so their lift could suggest they're clickable. Kept it because my Week 5 wireframe puts interactive content in every card: month arrows on the calendar, checkboxes and View all links on the lists, and buttons in Quick Actions. Once those are built, focus-within will lift each card for keyboard users too.
+
+### Syntax check
+- VS Code Problems panel: 0 errors, 0 warnings.
+- W3C CSS Validator: all Week 13 motion CSS passes. The only errors flagged are container-type, container-name and @container from the Week 7 container query. These are valid CSS supported in all current browsers, but the validator doesn't recognise container queries yet.
