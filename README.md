@@ -356,3 +356,16 @@ After: ![Upcoming Posts after](screenshots/week-12/after-proximity-content.png)
 - Added --shadow-rest and --shadow-lift tokens. Transparent black is a shade rather than a 6th palette colour, and it works in both themes.
 - The transition is on the base .card rule and names transform, box-shadow and border-color only.
 
+### Hover and focus audit
+Checked every :hover rule in style.css for a matching keyboard state.
+
+| Element | :hover | Keyboard match | Transition |
+|---|---|---|---|
+| Plain links | Yes | a:focus-visible | color, text-decoration-thickness |
+| Nav links | Yes | &:focus-visible | background-color, color |
+| Buttons | Yes | button:focus-visible | background-color |
+| Cards | Yes | .card:focus-within (cards can't take focus) | transform, box-shadow, border-color |
+| Skip link | No hover (hidden until focused) | .skip-link:focus-visible | transform, text-decoration-thickness |
+
+- Every hover already had a focus match. The one gap was the skip link: it snapped into view by changing top. It now slides down with transform: translate(0, -100%) to translate(0, 0), which shows where it came from. -100% always matches the link's height, unlike the old fixed -100px.
+

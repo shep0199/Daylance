@@ -607,16 +607,25 @@ footer {
 /* Skip link: hidden above the page until a keyboard user tabs to it */
 .skip-link {
     position: absolute;
-    top: -100px;
+    top: 0;
     left: 0;
     z-index: 100;
     background-color: var(--colour-page);
     color: var(--colour-text);
     padding: var(--space-sm) var(--space-md);
+
+    /* Hidden by moving it up by its own height, so it slides down into view
+       on focus instead of snapping. -100% always matches its height, unlike
+       the old top: -100px. Lists text-decoration-thickness too, because the
+       a:focus-visible underline change also happens here. */
+    transform: translate(0, -100%);
+    transition:
+        transform var(--motion-duration) var(--motion-ease),
+        text-decoration-thickness var(--motion-duration) var(--motion-ease);
 }
 
 .skip-link:focus-visible {
-    top: 0;
+    transform: translate(0, 0);
 }
 
 /* Visually hidden: read by screen readers, not shown on screen */
