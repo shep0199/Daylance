@@ -368,6 +368,7 @@ Checked every :hover rule in style.css for a matching keyboard state.
 | Skip link | No hover (hidden until focused) | .skip-link:focus-visible | transform, text-decoration-thickness |
 
 - Every hover already had a focus match. The one gap was the skip link: it snapped into view by changing top. It now slides down with transform: translate(0, -100%) to translate(0, 0), which shows where it came from. -100% always matches the link's height, unlike the old fixed -100px.
+- Keyboard-only test: navigated Home and Calendar using only Tab, Shift+Tab and Enter, with no mouse. Every link, nav link and button showed the same change as its hover, the Upcoming Tasks card lifted when "View Calendar" was focused, and the skip link slid in on the first Tab.
 
 ### Reduced-motion testing
 - The blunt guard stops every transition, but the card would still jump 4px on hover. Added a rule inside the guard that sets transform: none on .card:hover and .card:focus-within, so no movement is left. The border and shadow still show the state.
