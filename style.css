@@ -76,6 +76,11 @@
        reduced-motion guard at the bottom of this file. */
     --motion-duration: 200ms;
     --motion-ease: ease-out;
+
+    /* Card shadows: a soft resting shadow, and a deeper one when the card lifts.
+       Transparent black is a shade, not a 6th palette colour, and works in both themes. */
+    --shadow-rest: 0 1px 2px rgb(0 0 0 / 12%);
+    --shadow-lift: 0 8px 20px rgb(0 0 0 / 18%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -292,6 +297,13 @@ cards have a thin muted border; on desktop the border is transparent until hover
     border-radius: var(--radius-card);
     container-type: inline-size;
     container-name: card;
+    box-shadow: var(--shadow-rest);
+
+    /* Eases the lift, shadow and border in and back out. Only the three properties that change */
+    transition:
+        transform var(--motion-duration) var(--motion-ease),
+        box-shadow var(--motion-duration) var(--motion-ease),
+        border-color var(--motion-duration) var(--motion-ease);
 }
 
 /* Highlighted card variant, built by variable override only.
@@ -306,10 +318,15 @@ cards have a thin muted border; on desktop the border is transparent until hover
     color: var(--colour-page);
 }
 
-/* Hover and focus states on the cards */
+/* Hover and focus states on the cards: lifts 4px with a deeper shadow.
+   transform moves the card without shifting the layout around it.
+   focus-within is the keyboard match, because cards can't take focus themselves.
+   It fires when a link inside the card (like "View Calendar") is focused. */
 .card:hover,
 .card:focus-within {
     border-color: var(--colour-text);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
 }
 
 /* Card heading on the left, link (like "View all") on the right */

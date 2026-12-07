@@ -348,3 +348,11 @@ After: ![Upcoming Posts after](screenshots/week-12/after-proximity-content.png)
 - Plain links had no hover state, so there was nothing to transition. Added a matching a:hover and a:focus-visible rule: colour changes from Brand to Text (the same as the button hover) and the underline thickens from 1px to 2px.
 - The underline change is what makes the "View Calendar" card link respond, because it's already Text-coloured. Brand stays off Card, following the Week 12 contrast rule.
 - The transition is on the base a rule, names only color and text-decoration-thickness, and uses the existing border-width tokens, so no new values were added.
+
+### Card lift
+- Dashboard cards lift 4px with transform: translateY(-4px) and move from a soft resting shadow to a deeper one on hover and focus-within. The existing border change to Text is kept.
+- Used transform instead of margin or top, so the card moves without shifting the layout around it. No width or height is animated.
+- focus-within is the keyboard match for hover, because the cards themselves can't take focus. It fires when a link inside a card, like "View Calendar", is focused.
+- Added --shadow-rest and --shadow-lift tokens. Transparent black is a shade rather than a 6th palette colour, and it works in both themes.
+- The transition is on the base .card rule and names transform, box-shadow and border-color only.
+
