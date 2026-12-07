@@ -329,3 +329,12 @@ After: ![Upcoming Posts after](screenshots/week-12/after-proximity-content.png)
 ### Final validation run
 - Tool: W3C Markup Validation Service, Validate by URI (live GitHub Pages URL)
 - Result: 0 errors, 0 warnings after the comment and favicon changes.
+
+## MTM1544 Week 13: Transitions and Motion
+
+### Reduced-motion guard
+- Confirmed the Week 10 prefers-reduced-motion guard is still the last rule in style.css, so it overrides every transition added this week. All new motion CSS goes above it.
+
+### Motion tokens
+- Added --motion-duration (200ms) and --motion-ease (ease-out) to :root, so every transition on the site shares one speed and one easing, the same way the Week 11 colour and spacing tokens work.
+- 200ms sits inside the 150-250ms range for hover and focus feedback. ease-out starts fast and slows down, so the response feels immediate.

@@ -69,6 +69,13 @@
     --border-width: 1px;
     --border-width-strong: 2px;
     --focus-width: 3px;
+
+    /* Motion: one speed and one easing for every hover and focus change.
+       200ms sits in the 150-250ms range for interface feedback, and ease-out
+       starts fast so the response feels instant. Switched off by the
+       reduced-motion guard at the bottom of this file. */
+    --motion-duration: 200ms;
+    --motion-ease: ease-out;
 }
 
 @media (prefers-color-scheme: dark) {
