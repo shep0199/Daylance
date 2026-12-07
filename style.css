@@ -138,6 +138,21 @@ p {
 
 a {
     color: var(--colour-brand);
+    text-decoration-thickness: var(--border-width);
+
+    /* Eases the hover/focus change in and back out. Only the two properties that change */
+    transition:
+        color var(--motion-duration) var(--motion-ease),
+        text-decoration-thickness var(--motion-duration) var(--motion-ease);
+}
+
+/* Links: Brand to Text (same as the button hover), plus a thicker underline.
+   The underline change is what shows on the card link, which is already Text,
+   because Brand isn't allowed on Card (fails contrast). */
+a:hover,
+a:focus-visible {
+    color: var(--colour-text);
+    text-decoration-thickness: var(--border-width-strong);
 }
 
 /* Responsive images */

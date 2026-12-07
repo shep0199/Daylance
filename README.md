@@ -343,3 +343,8 @@ After: ![Upcoming Posts after](screenshots/week-12/after-proximity-content.png)
 - Added transitions to the base rules (.nav-list a and button), not to :hover, so each change eases in and also eases back out.
 - Named only the properties that change: background-color and color on nav links, background-color on buttons. No transition: all.
 - Both use --motion-duration and --motion-ease, and both already had matching :hover and :focus-visible rules, so keyboard users get the same fade.
+
+### Transitions: links
+- Plain links had no hover state, so there was nothing to transition. Added a matching a:hover and a:focus-visible rule: colour changes from Brand to Text (the same as the button hover) and the underline thickens from 1px to 2px.
+- The underline change is what makes the "View Calendar" card link respond, because it's already Text-coloured. Brand stays off Card, following the Week 12 contrast rule.
+- The transition is on the base a rule, names only color and text-decoration-thickness, and uses the existing border-width tokens, so no new values were added.
