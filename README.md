@@ -369,3 +369,8 @@ Checked every :hover rule in style.css for a matching keyboard state.
 
 - Every hover already had a focus match. The one gap was the skip link: it snapped into view by changing top. It now slides down with transform: translate(0, -100%) to translate(0, 0), which shows where it came from. -100% always matches the link's height, unlike the old fixed -100px.
 
+### Reduced-motion testing
+- The blunt guard stops every transition, but the card would still jump 4px on hover. Added a rule inside the guard that sets transform: none on .card:hover and .card:focus-within, so no movement is left. The border and shadow still show the state.
+- **Reduce motion ON** (macOS System Settings > Accessibility > Display): cards change border and shadow instantly with no lift, nav links and buttons change colour with no fade, and the skip link appears instantly.
+- **Reduce motion OFF:** the card lift, colour fades and skip link slide all came back.
+

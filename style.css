@@ -550,7 +550,7 @@ button {
     border: 0;
     border-radius: var(--radius-control);
     cursor: pointer;
-    
+
     /* Eases the hover/focus colour in and back out. Only background-color changes */
     transition: background-color var(--motion-duration) var(--motion-ease);
 }
@@ -722,5 +722,13 @@ textarea:focus-visible {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+
+    /* The rule above stops the easing, but the card would still jump 4px.
+       The border and shadow still show the hover and focus state,
+       so only the movement is removed. */
+    .card:hover,
+    .card:focus-within {
+        transform: none;
     }
 }
