@@ -338,3 +338,8 @@ After: ![Upcoming Posts after](screenshots/week-12/after-proximity-content.png)
 ### Motion tokens
 - Added --motion-duration (200ms) and --motion-ease (ease-out) to :root, so every transition on the site shares one speed and one easing, the same way the Week 11 colour and spacing tokens work.
 - 200ms sits inside the 150-250ms range for hover and focus feedback. ease-out starts fast and slows down, so the response feels immediate.
+
+### Transitions: nav links and buttons
+- Added transitions to the base rules (.nav-list a and button), not to :hover, so each change eases in and also eases back out.
+- Named only the properties that change: background-color and color on nav links, background-color on buttons. No transition: all.
+- Both use --motion-duration and --motion-ease, and both already had matching :hover and :focus-visible rules, so keyboard users get the same fade.

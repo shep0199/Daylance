@@ -206,6 +206,12 @@ main>section+.cards {
         color: var(--colour-text);
         text-decoration: none;
 
+        /* Eases the hover/focus colour change in and back out.
+           Only the two properties that change, never all. */
+        transition:
+            background-color var(--motion-duration) var(--motion-ease),
+            color var(--motion-duration) var(--motion-ease);
+
         /* Hover and keyboard focus on the link itself */
         &:hover,
         &:focus-visible {
@@ -512,6 +518,9 @@ button {
     border: 0;
     border-radius: var(--radius-control);
     cursor: pointer;
+    
+    /* Eases the hover/focus colour in and back out. Only background-color changes */
+    transition: background-color var(--motion-duration) var(--motion-ease);
 }
 
 /* Button interactions */
