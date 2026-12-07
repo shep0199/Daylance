@@ -255,6 +255,9 @@ Rules: text on Brand uses Page. Muted text and links are never placed on Card, b
 #### Spacing (5 → 5)
 Kept the Week 11 scale: 0.25, 0.5, 1, 1.5, 2.5rem.
 
+#### Not reduced this pass
+- Font weights (600, 700, 800) and border radii (8, 10, 14, 20, 32px, 50%) were flagged in the audit but are outside the brief's targets (font sizes, colours, spacing), so I left them for a later pass.
+
 ### Rebuild
 - Rebuilt style.css from the reduced set: 3 font sizes, 5 colours, 5 spacing values.
 - Removed: the Surface colour (merged into Page), the brand tint, link, brand hover, divider, field border, stripe, button text, focus and card hover colours, the table stripes, the 1.75rem h2 and both fluid heading clamps.
