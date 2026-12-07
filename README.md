@@ -302,8 +302,15 @@ After: ![Upcoming Posts after](screenshots/week-12/after-proximity-content.png)
 - calendar.html: the most complex page on the site (about 257 lines). It holds both the Week 7 Add an Event form and the upcoming events table.
 
 ### First validation run
-- Tool: W3C Markup Validation Service, Validated
+- Tool: W3C Markup Validation Service, Validated by File Upload
 - Result: 0 errors, 0 warnings. The page was already clean from the Week 11 SEO pass, so no markup fixes were needed.
+
+### File and folder names
+- Checked every file and folder against the course convention: lowercase, hyphenated, descriptive.
+- Deleted mtm-1511-assignment5.pdf (my Week 5 site map and wireframes). It wasn't used by the site, and "assignment5" didn't describe what the file was. No pages linked to it, so no links needed updating.
+- Removed .DS_Store files (hidden Mac system files) that had been committed before .gitignore could catch them.
+- Kept README.md in capitals, since that's the standard name for a repo's readme.
+- Checked every href, src and form action on all 6 pages. Each one points to a file that exists, with matching case.
 
 ### Comments
 - Added section markers in the course format (`<!-- ===== Label ===== -->`) to every major region of calendar.html: skip link, page wrapper, site header, main navigation, main content, calendar intro, Add an Event form, Your Week table and site footer.
