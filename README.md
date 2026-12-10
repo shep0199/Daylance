@@ -392,3 +392,13 @@ Checked every transition against the brief: does it show a state change, a respo
 ### Syntax check
 - VS Code Problems panel: 0 errors, 0 warnings.
 - W3C CSS Validator: all Week 13 motion CSS passes. The only errors flagged are container-type, container-name and @container from the Week 7 container query. These are valid CSS supported in all current browsers, but the validator doesn't recognise container queries yet.
+
+## MTM1511 Week 13: Advanced HTML Patterns
+
+### Embed
+- Added a "Content Tips" section to content.html with a YouTube tutorial on [your video topic], because the Content page is where users plan the videos they make for clients.
+- The iframe has a title that describes the video, the same job alt text does for an image, so screen reader users know what the embed is before entering it.
+- loading="lazy" because the video sits at the bottom of the page, so it doesn't slow the first load.
+- Wrapped the iframe in div.video-wrapper. The iframe's width and height are fixed pixels and don't keep a ratio on their own, so the wrapper is what will hold 16:9 in CSS.
+- Copied only the src from YouTube's embed code and left out frameborder, which is obsolete and fails the W3C Validator.
+- Tested in Live Server: the video plays and the player can be reached with Tab.
