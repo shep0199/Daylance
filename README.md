@@ -506,7 +506,7 @@ The dashboard cards only had headings, so I filled each one with the content fro
 - **Layout:** the desktop grid now fills row by row with Recent Messages pinned to the right column (grid-column: 3; grid-row: 1 / span 2), so similar-height cards share a row and the Tab order matches the visual order. I moved the HTML rather than using CSS order for the same reason.
 - This resolves the Week 13 judgment call: every dashboard card now has real content, and the Quick Actions, To Do List, Upcoming Tasks and Recent Messages cards all contain focusable links or checkboxes, so their focus-within lift is earned.
 
-## Calendar and Messages pages (peer feedback)
+### Calendar and Messages pages (peer feedback)
 - **Calendar:** peer review said the Your Week table should stand out more. Moved it above the Add an Event form and wrapped both in a new .split layout: stacked on phones (table first), two equal columns from 880px. On desktop the table is position: sticky, so it stays in view while scrolling the long form.
 - **Messages:** peer review suggested a read vs unread indicator. Unread messages now have a "New" badge in their heading: Page text on Brand (4.80:1 light, 10.54:1 dark), the same pairing as the current nav link. It's a word, not a coloured dot, so colour is never the only signal, and screen readers hear it as part of the heading.
 - Message and post tiles now use the Band tint (the header and footer colour) plus the resting card shadow, so they stand out from the Page background. Text on Band 13.38:1, Muted on Band 5.85:1 in light mode.
@@ -519,6 +519,7 @@ The dashboard cards only had headings, so I filled each one with the content fro
 - **Reduced motion:** with reduce on, transitions drop to near zero and cards don't lift on hover.
 - **Responsive:** checked every width from 300 to 1400px in 10px steps. Found and fixed 2 overflows: the Income table at 320px (halved cell side padding below 600px) and the Recent Messages unread pills from 600-879px (gave the wide card a 2-column grid in the container query). Now no horizontal scroll at any width.
 - **Touch targets:** everything under 24px is either an inline link in a sentence (exempt) or a checkbox or radio with a clickable label.
+ **200% zoom:** checked all 6 pages in Chrome at 200%. Nothing clipped or overlapped and there was no horizontal scroll; the dashboard cards and the Calendar table and form stack into one column.
 - **Real phone (iPhone 13, Safari, live GitHub Pages site):** every page reachable in one tap from the nav, no horizontal scroll, text readable without zooming, Quick Actions, checkboxes and FAQ questions easy to tap, and the video plays with captions on.
 
 ## MTM1544 Final Reflection
