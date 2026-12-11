@@ -487,5 +487,11 @@ Validated every page with the W3C Markup Validator after all Week 13 changes.
 - First tried a rounded Card-coloured band inside the wrapper, but it didn't reach the edges of the screen and the Card colour was too heavy next to the dashboard cards, so it competed with the content instead of framing it.
 - Final version: full-width bands in a new --colour-band token, mixed from 20% Card into Page with color-mix(). It's derived from existing tokens, so the palette stays at 5 colours, and it updates in dark mode automatically. A Muted border separates each band from the page.
 - Made .wrapper full width and moved the 75rem limit into a shared padding-inline rule on the header, main and footer: max(var(--space-md), calc((100% - 75rem) / 2)). The bands run edge to edge while the content still lines up at 75rem, with at least md padding on small screens.
-- Band works out to #E9E1DE light and #282321 dark. Text on Band passes at 12.48:1 light and 13.72:1 dark. Brand text on Band would only be 3.99:1 in light mode (fails 4.5:1), so footer text and links use Text and stay underlined. The current-page pill (Page on Brand) is unchanged at 4.80:1 light and 10.54:1 dark, and the pill shape stands out from the Band at 3.99:1 light (passes 3:1 for UI).
+- Band works out to #EFE9E6 light and #282321 dark. Text on Band passes at 13.38:1 light and 13.72:1 dark. Brand text on Band would only be 4.28:1 in light mode (fails 4.5:1), so footer text and links use Text and stay underlined. The current-page pill stands out from the Band at 4.28:1 (passes 3:1 for UI).
 - Tested in light and dark mode, at 375px with no horizontal scroll, and with keyboard focus on every nav and footer link.
+
+### Lighter Card colour
+- Dark text on the original Card (#A68E84) passed AA at 5.23:1 but was hard to read on the new dashboard content, so I lightened Card to #C4B3AC. Text on Card is now 7.96:1 (AAA), which improves every dashboard card and the Income table header at once.
+- Muted and Brand text still fail on the lighter Card (3.48:1 and 2.55:1), so the rule that they never go on Card stays. The Muted edge on the Quick Actions buttons now passes 3:1 against Card (3.48:1).
+- The header and footer Band is mixed from Card, so it lightened automatically to #EFE9E6 and Text on it rose to 13.38:1.
+- Dark mode Card is unchanged at 9.25:1.

@@ -4,7 +4,7 @@
 
     Name    Light     Dark      Used for
     Page    #FAF6F5   #201D1B   background, fields, tiles, tables, text on brand
-    Card    #A68E84   #493D37   dashboard cards and table header
+    Card    #C4B3AC   #493D37   dashboard cards and table header
     Text    #1B1F3B   #F5F0EC   text, headings, focus, hover borders, button hover
     Muted   #5E5850   #C7BEB7   secondary text, placeholders, all borders
     Brand   #247A6D   #8DDCC8   buttons, links, radio, current nav, highlighted card
@@ -14,7 +14,7 @@
     Text on a Brand background uses Page, because Text on Brand
     fails (3.12:1 light, 1.41:1 dark).
     Muted text and links are never placed on Card, because they
-    fail there in light mode (2.28:1 and 1.67:1).
+    fail there in light mode (3.48:1 and 2.55:1).
 
     Contrast testing
     Checked using https://webaim.org/resources/contrastchecker/
@@ -22,7 +22,7 @@
 
     Pair                         Light     Dark
     Text on Page                 14.98:1   14.81:1
-    Text on Card                 5.23:1    9.25:1
+    Text on Card                 7.96:1    9.25:1
     Muted on Page                6.55:1    9.16:1
     Brand (links) on Page        4.80:1    10.54:1
     Page on Brand (buttons)      4.80:1    10.54:1
@@ -30,7 +30,7 @@
 
     Muted borders pass 3:1 on Page in both themes (6.55:1 light,
     9.16:1 dark). Text focus rings pass 3:1 on Page and Card
-    (5.23:1 or higher).
+    (7.96:1 or higher).
 
     The dark theme uses the same styling rules as the
     light theme. Only the colour variables are overridden.
@@ -41,7 +41,7 @@
 
     /* Colour: 5 tokens, named for purpose (Week 12 reduced set) */
     --colour-page: #FAF6F5;
-    --colour-card: #A68E84;
+    --colour-card: #C4B3AC;
     --colour-text: #1B1F3B;
     --colour-muted: #5E5850;
     --colour-brand: #247A6D;
@@ -399,6 +399,42 @@ cards have a thin muted border; on desktop the border is transparent until hover
             background-color: var(--colour-text);
             color: var(--colour-page);
         }
+    }
+}
+
+/* To-do list: each checkbox and its label sit in a row (Flexbox use 4).
+   Clicking the label ticks the box too, so the whole row is the touch target.
+   Text sits straight on Card: 7.96:1 light, 9.25:1 dark, both above 4.5:1. */
+.todo-list {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+    }
+
+    /* Text accent, not Brand, because Brand fails on Card */
+    input {
+        width: 1.25rem;
+        height: 1.25rem;
+        margin: 0;
+        flex-shrink: 0;
+        accent-color: var(--colour-text);
+    }
+
+    label {
+        cursor: pointer;
+    }
+
+    /* Finished tasks are crossed out. The tick plus the line-through
+       means colour is never the only signal. */
+    input:checked+label {
+        text-decoration: line-through;
     }
 }
 
