@@ -519,7 +519,7 @@ The dashboard cards only had headings, so I filled each one with the content fro
 - **Reduced motion:** with reduce on, transitions drop to near zero and cards don't lift on hover.
 - **Responsive:** checked every width from 300 to 1400px in 10px steps. Found and fixed 2 overflows: the Income table at 320px (halved cell side padding below 600px) and the Recent Messages unread pills from 600-879px (gave the wide card a 2-column grid in the container query). Now no horizontal scroll at any width.
 - **Touch targets:** everything under 24px is either an inline link in a sentence (exempt) or a checkbox or radio with a clickable label.
- **200% zoom:** checked all 6 pages in Chrome at 200%. Nothing clipped or overlapped and there was no horizontal scroll; the dashboard cards and the Calendar table and form stack into one column.
+- **200% zoom:** checked all 6 pages in Chrome at 200%. Nothing clipped or overlapped and there was no horizontal scroll; the dashboard cards and the Calendar table and form stack into one column.
 - **Real phone (iPhone 13, Safari, live GitHub Pages site):** every page reachable in one tap from the nav, no horizontal scroll, text readable without zooming, Quick Actions, checkboxes and FAQ questions easy to tap, and the video plays with captions on.
 
 ## MTM1544 Final Reflection
