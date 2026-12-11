@@ -438,6 +438,57 @@ cards have a thin muted border; on desktop the border is transparent until hover
     }
 }
 
+/* Upcoming tasks: a date badge on the left, task name and time on the right (Flexbox use 5).
+   Same events as the "Your Week" table on the Calendar page.
+   The badge is a Page tile like the message icon squares (Text on Page 14.98:1).
+   Everything else is Text on Card (7.96:1). Only existing type sizes are used. */
+.task-list {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+    }
+
+    /* Date badge: month above the day number */
+    time {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 3.5rem;
+        padding-block: var(--space-xs);
+        background-color: var(--colour-page);
+        border: var(--border-width) solid var(--colour-muted);
+        border-radius: var(--radius-icon);
+        line-height: 1.1;
+    }
+
+    .task-month {
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .task-day {
+        font-size: var(--size-heading);
+        font-weight: 800;
+    }
+
+    /* Name above time, both stacked beside the badge */
+    .task-name,
+    .task-time {
+        display: block;
+    }
+
+    .task-name {
+        font-weight: 600;
+    }
+}
+
 /* Responsive layout observation: At approximately 528px, the navigation becomes cramped as the site name and links sit too close together. The cards wrap into a single column as intended. */
 
 /* Recent messages */
@@ -814,18 +865,19 @@ summary:focus-visible {
     }
 }
 
-/* 880px: desktop dashboard from my mockup. grid-auto-flow: column fills each column top to bottom, so Recent Messages becomes a tall column on the right. */
+/* 880px: desktop dashboard from my mockup. Cards fill row by row (left to right) so the
+   visual order matches the Tab order, and Recent Messages is pinned to the right column across both rows. */
 @media (min-width: 880px) {
     .cards {
         grid-template-columns: repeat(3, 1fr);
         grid-template-rows: auto auto;
-        grid-auto-flow: column;
     }
 
     .card-messages {
-        grid-column: auto;
-        grid-row: span 2;
+        grid-column: 3;
+        grid-row: 1 / span 2;
     }
+
 
     .card {
         min-height: 12.5rem;

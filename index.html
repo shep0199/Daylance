@@ -49,21 +49,20 @@
                 <h1>Dashboard</h1>
                 <p>Welcome back! Here's what's happening this week.</p>
             </section>
-            <!-- Card row: dashboard cards -->
+            <!-- Card row: dashboard cards, in reading order (left to right, top to bottom) -->
             <div class="cards">
 
-                <!-- Mini calendar -->
+                <!-- Quick actions: shortcuts to the most common tasks, from my sketch.
+                     Links, not buttons, because each one goes to another page. -->
                 <section class="card">
                     <div class="card-inner">
-                        <h2>November 2026</h2>
-                    </div>
-                </section>
-
-                <!-- Upcoming tasks -->
-                <section class="card">
-                    <div class="card-inner">
-                        <h2>Upcoming Tasks</h2>
-                        <a href="calendar.html">View Calendar</a>
+                        <h2>Quick Actions</h2>
+                        <ul class="quick-actions">
+                            <li><a href="calendar.html#add-event">New Event</a></li>
+                            <li><a href="income.html">Log a Payment</a></li>
+                            <li><a href="messages.html#send-message">Send Message</a></li>
+                            <li><a href="content.html">Plan Content</a></li>
+                        </ul>
                     </div>
                 </section>
 
@@ -93,21 +92,54 @@
                     </div>
                 </section>
 
-                <!-- Quick actions: shortcuts to the most common tasks, from my sketch.
-                     Links, not buttons, because each one goes to another page. -->
+                <!-- Upcoming tasks: same events as the "Your Week" table on the Calendar page -->
                 <section class="card">
                     <div class="card-inner">
-                        <h2>Quick Actions</h2>
-                        <ul class="quick-actions">
-                            <li><a href="calendar.html#add-event">New Event</a></li>
-                            <li><a href="income.html">Log a Payment</a></li>
-                            <li><a href="messages.html#send-message">Send Message</a></li>
-                            <li><a href="content.html">Plan Content</a></li>
+                        <h2>Upcoming Tasks</h2>
+                        <ul class="task-list">
+                            <li>
+                                <time datetime="2026-10-28T10:00">
+                                    <span class="task-month">Oct</span>
+                                    <span class="task-day">28</span>
+                                </time>
+                                <div>
+                                    <span class="task-name">Bakery reel shoot</span>
+                                    <span class="task-time">Wed, 10 a.m.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <time datetime="2026-10-29T13:00">
+                                    <span class="task-month">Oct</span>
+                                    <span class="task-day">29</span>
+                                </time>
+                                <div>
+                                    <span class="task-name">Yoga promo edit</span>
+                                    <span class="task-time">Thu, 1 p.m.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <time datetime="2026-10-30">
+                                    <span class="task-month">Oct</span>
+                                    <span class="task-day">30</span>
+                                </time>
+                                <div>
+                                    <span class="task-name">Farm photo gallery due</span>
+                                    <span class="task-time">Fri, all day</span>
+                                </div>
+                            </li>
                         </ul>
+                        <a href="calendar.html">View full calendar</a>
                     </div>
                 </section>
 
-                <!-- Recent messages: each message is its own article -->
+                <!-- Mini calendar -->
+                <section class="card">
+                    <div class="card-inner">
+                        <h2>November 2026</h2>
+                    </div>
+                </section>
+
+                <!-- Recent messages: pinned to the right column on desktop. Each message is its own article -->
                 <section id="messages" class="card card-highlight card-messages">
                     <div class="card-inner">
                         <h2>Recent Messages</h2>
