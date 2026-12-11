@@ -92,132 +92,142 @@
                     then schedule the finished post in your <a href="content.html">upcoming content plan</a>.</p>
             </section>
 
-            <!-- ===== Add an Event form ===== -->
-            <section id="add-event" class="form-section">
-                <h2>Add an Event</h2>
+            <!-- Your Week and the form sit side by side on desktop. Your Week comes first because
+                 it's what a freelancer checks most (peer feedback: make the table stand out). -->
+            <div class="split">
 
-                <!-- Why post, not get: this form creates new data (a calendar event) and sends
-                     private details like client names and notes. get would put all of that in
-                     the URL, where it's visible, saved in history and easy to resubmit by accident.
-                     get is only for forms that look data up, like a search. -->
+                <!-- ===== Your Week table ===== -->
+                <!-- Sample rows show what saved events will look like. Saving real events needs JavaScript, added later -->
+                <section id="upcoming-events">
+                    <h2>Your Week</h2>
 
-                <form action="result.html" method="post">
-                    <div>
-                        <label for="event-name">Event Name</label>
-                        <input type="text" id="event-name" name="eventname" placeholder="Event Name" required>
-                    </div>
+                    <table>
+                        <caption>Upcoming Events</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Event</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Time</th>
+                                <th scope="col">Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Bakery reel shoot</th>
+                                <td><time datetime="2026-10-28">Oct 28</time></td>
+                                <td>10:00 a.m.</td>
+                                <td>Shoot</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Yoga promo edit</th>
+                                <td><time datetime="2026-10-29">Oct 29</time></td>
+                                <td>1:00 p.m.</td>
+                                <td>Editing</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Farm photo gallery</th>
+                                <td><time datetime="2026-10-30">Oct 30</time></td>
+                                <!-- colspan: "All-day deadline" covers both the Time and Type columns -->
+                                <td colspan="2">All-day deadline</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th scope="row">Total this week</th>
+                                <!-- colspan: one total covers the Date, Time, and Type columns -->
+                                <td colspan="3">3 events</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </section>
+                <!-- End Week table -->
 
-                    <div>
-                        <label for="event-date">Date</label>
-                        <input type="date" id="event-date" name="eventdate" required>
-                    </div>
+                <!-- ===== Add an Event form ===== -->
+                <section id="add-event" class="form-section">
+                    <h2>Add an Event</h2>
 
-                    <div>
-                        <label for="event-time">Time</label>
-                        <input type="time" id="event-time" name="eventtime">
-                    </div>
+                    <!-- Why post, not get: this form creates new data (a calendar event) and sends
+                         private details like client names and notes. get would put all of that in
+                         the URL, where it's visible, saved in history and easy to resubmit by accident.
+                         get is only for forms that look data up, like a search. -->
 
-                    <div>
-                        <label for="client-name">Client Name</label>
-                        <input type="text" id="client-name" name="clientname" placeholder="Client Name" required>
-                    </div>
+                    <form action="result.html" method="post">
+                        <div>
+                            <label for="event-name">Event Name</label>
+                            <input type="text" id="event-name" name="eventname" placeholder="Event Name" required>
+                        </div>
 
-                    <div>
-                        <label for="client-email">Client Email</label>
-                        <input type="email" id="client-email" name="clientemail" placeholder="client@example.com"
-                            required>
-                    </div>
+                        <div>
+                            <label for="event-date">Date</label>
+                            <input type="date" id="event-date" name="eventdate" required>
+                        </div>
 
-                    <div>
-                        <label for="client-phone">Client Phone</label>
-                        <input type="tel" id="client-phone" name="clientphone" placeholder="613-555-0123">
-                    </div>
+                        <div>
+                            <label for="event-time">Time</label>
+                            <input type="time" id="event-time" name="eventtime">
+                        </div>
 
-                    <div>
-                        <label for="event-type">Event Type</label>
-                        <select name="eventtype" id="event-type">
-                            <option value="shoot">Shoot</option>
-                            <option value="edit">Editing</option>
-                            <option value="meeting">Meeting or Call</option>
-                            <option value="deadline">Deadline</option>
-                            <option value="admin">Admin</option>
-                        </select>
-                    </div>
+                        <div>
+                            <label for="client-name">Client Name</label>
+                            <input type="text" id="client-name" name="clientname" placeholder="Client Name" required>
+                        </div>
 
-                    <div>
-                        <fieldset>
-                            <legend>How should your client get their reminder?</legend>
+                        <div>
+                            <label for="client-email">Client Email</label>
+                            <input type="email" id="client-email" name="clientemail" placeholder="client@example.com"
+                                required>
+                        </div>
 
-                            <input type="radio" id="contact-email" name="contactmethod" value="email" checked>
-                            <label for="contact-email">Email</label>
+                        <div>
+                            <label for="client-phone">Client Phone</label>
+                            <input type="tel" id="client-phone" name="clientphone" placeholder="613-555-0123">
+                        </div>
 
-                            <input type="radio" id="contact-phone" name="contactmethod" value="phone">
-                            <label for="contact-phone">Phone call</label>
+                        <div>
+                            <label for="event-type">Event Type</label>
+                            <select name="eventtype" id="event-type">
+                                <option value="shoot">Shoot</option>
+                                <option value="edit">Editing</option>
+                                <option value="meeting">Meeting or Call</option>
+                                <option value="deadline">Deadline</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
 
-                            <input type="radio" id="contact-text" name="contactmethod" value="text">
-                            <label for="contact-text">Text message</label>
-                        </fieldset>
-                    </div>
+                        <div>
+                            <fieldset>
+                                <legend>How should your client get their reminder?</legend>
 
-                    <div>
-                        <label for="notes">Notes</label>
-                        <textarea name="notes" id="notes" placeholder="Enter any notes here..."></textarea>
-                    </div>
-                    <div>
-                        <button type="submit">Add to Calendar</button>
-                    </div>
+                                <input type="radio" id="contact-email" name="contactmethod" value="email" checked>
+                                <label for="contact-email">Email</label>
 
-                </form>
-                <p>After you add an event, you'll see a <a href="result.html">submission confirmation page</a>.</p>
-            </section>
-            <!-- End Add an Event form -->
+                                <input type="radio" id="contact-phone" name="contactmethod" value="phone">
+                                <label for="contact-phone">Phone call</label>
 
-            <!-- ===== Your Week table ===== -->
-            <!-- Sample rows show what saved events will look like. Saving real events needs JavaScript, added later -->
-            <section id="upcoming-events">
-                <h2>Your Week</h2>
+                                <input type="radio" id="contact-text" name="contactmethod" value="text">
+                                <label for="contact-text">Text message</label>
+                            </fieldset>
+                        </div>
 
-                <table>
-                    <caption>Upcoming Events</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Event</th>
-                            <th scope="col">Date</th>
-                            <th scope="col">Time</th>
-                            <th scope="col">Type</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">Bakery reel shoot</th>
-                            <td><time datetime="2026-10-28">Oct 28</time></td>
-                            <td>10:00 a.m.</td>
-                            <td>Shoot</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Yoga promo edit</th>
-                            <td><time datetime="2026-10-29">Oct 29</time></td>
-                            <td>1:00 p.m.</td>
-                            <td>Editing</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Farm photo gallery</th>
-                            <td><time datetime="2026-10-30">Oct 30</time></td>
-                            <!-- colspan: "All-day deadline" covers both the Time and Type columns -->
-                            <td colspan="2">All-day deadline</td>
-                        </tr>
-                    </tbody>
-                    <tfoot>
-                        <tr>
-                            <th scope="row">Total this week</th>
-                            <!-- colspan: one total covers the Date, Time, and Type columns -->
-                            <td colspan="3">3 events</td>
-                        </tr>
-                    </tfoot>
+                        <div>
+                            <label for="notes">Notes</label>
+                            <textarea name="notes" id="notes" placeholder="Enter any notes here..."></textarea>
+                        </div>
+                        <div>
+                            <button type="submit">Add to Calendar</button>
+                        </div>
 
-                </table>
-            </section>
-            <!-- End Week table -->
+                    </form>
+                    <p>After you add an event, you'll see a <a href="result.html">submission confirmation page</a>.</p>
+                </section>
+                <!-- End Add an Event form -->
+
+            </div>
+            <!-- End split -->
+
+        </main>
+        </section>
+        <!-- End Week table -->
 
         </main>
         <!-- End main content -->

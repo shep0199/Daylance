@@ -489,6 +489,49 @@ cards have a thin muted border; on desktop the border is transparent until hover
     }
 }
 
+/* Tables and notes inside a card span the full width, under the heading */
+.card-inner>table,
+.card-inner>p {
+    grid-column: 1 / -1;
+}
+
+/* Mini calendar: overrides the site-wide table styles so it sits straight on the card,
+   with centred days in 7 equal columns. All text is Text on Card (7.96:1). */
+.mini-calendar {
+    background-color: transparent;
+    table-layout: fixed;
+
+    th,
+    td {
+        padding: var(--space-xs) 0;
+        text-align: center;
+    }
+
+    thead th {
+        background-color: transparent;
+        border-bottom: 0;
+    }
+
+    /* The title tooltip stays, the dotted underline goes */
+    abbr {
+        text-decoration: none;
+    }
+}
+
+/* Task days: a Text circle with Page numbers (14.98:1 light, 14.81:1 dark).
+   The circle shape and bold weight, plus the hidden ", task" text and the note under the table,
+   mean colour is never the only signal. */
+.event-day {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    background-color: var(--colour-text);
+    color: var(--colour-page);
+    border-radius: var(--radius-avatar);
+    font-weight: 800;
+}
+
 /* Responsive layout observation: At approximately 528px, the navigation becomes cramped as the site name and links sit too close together. The cards wrap into a single column as intended. */
 
 /* Recent messages */
@@ -563,6 +606,19 @@ cards have a thin muted border; on desktop the border is transparent until hover
 /* Intro text under each page heading. A new page only needs class="page-intro" */
 .page-intro p {
     color: var(--colour-muted);
+}
+
+/* Split layout: two sections side by side on desktop, stacked on phones (Grid use 5).
+   Used on the Calendar page so Your Week and the form share the screen. */
+.split {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: start;
+}
+
+/* Same space above it as between any two sections */
+main>section+.split {
+    margin-top: var(--space-xl);
 }
 
 /* Keep lines of text readable on wide screens */
@@ -920,12 +976,22 @@ summary:focus-visible {
         grid-row: 1 / span 2;
     }
 
-
     .card {
         min-height: 12.5rem;
         padding: var(--space-lg) var(--space-xl);
         border-radius: var(--radius-card-large);
         border-color: transparent;
+    }
+
+    /* Two equal columns once there's room for the 4-column table and the form side by side */
+    .split {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Your Week stays in view while scrolling the long form beside it */
+    .split>section:first-child {
+        position: sticky;
+        top: var(--space-lg);
     }
 }
 

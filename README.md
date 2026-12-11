@@ -495,3 +495,12 @@ Validated every page with the W3C Markup Validator after all Week 13 changes.
 - Muted and Brand text still fail on the lighter Card (3.48:1 and 2.55:1), so the rule that they never go on Card stays. The Muted edge on the Quick Actions buttons now passes 3:1 against Card (3.48:1).
 - The header and footer Band is mixed from Card, so it lightened automatically to #EFE9E6 and Text on it rose to 13.38:1.
 - Dark mode Card is unchanged at 9.25:1.
+
+### Dashboard content (from my sketch and peer feedback)
+The dashboard cards only had headings, so I filled each one with the content from my site map sketch:
+- **Quick Actions:** four shortcut links (New Event, Log a Payment, Send Message, Plan Content). Links, not buttons, because each goes to another page. New Event and Send Message jump straight to the forms using #add-event and #send-message. Laid out with repeat(auto-fit, minmax(8rem, 1fr)) so the grid responds without a media query, and flex with height: 100% keeps every button the same height.
+- **To Do List:** real checkboxes, each with a matching <label for>, so clicking the text ticks the box too. Ticked tasks are crossed out, so colour is never the only signal. accent-color uses Text because Brand fails on Card.
+- **Upcoming Tasks:** the same three events as the "Your Week" table on the Calendar page, shown as calendar-style date badges (Page tiles) with the name and time beside them. Dates use <time datetime>.
+- **October 2026 mini calendar:** a <table> with scope="col" weekday headings, labelled by the card heading with aria-labelledby. Starts on Monday like my sketch. Task days (28-30) have a Text circle, hidden ", task" text for screen readers, and a note under the table. The site-wide table styles are overridden only inside .mini-calendar.
+- **Recent Messages:** turned into a connected-apps inbox. Each app has a letter icon (aria-hidden so screen readers only hear the heading), the client name, and an unread count pill. This answers the peer feedback about read vs unread messages, using text instead of a coloured dot. All text on the Brand card is Page (4.80:1 light, 10.54:1 dark), including the View all messages link in every state.
+- **Layout:** the desktop grid now fills row by row with Recent Messages pinned to the right column (grid-column: 3; grid-row: 1 / span 2), so similar-height cards share a row and the Tab order matches the visual order. I moved the HTML rather than using CSS order for the same reason.
