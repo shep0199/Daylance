@@ -402,3 +402,20 @@ Checked every transition against the brief: does it show a state change, a respo
 - Wrapped the iframe in div.video-wrapper. The iframe's width and height are fixed pixels and don't keep a ratio on their own, so the wrapper is what will hold 16:9 in CSS.
 - Copied only the src from YouTube's embed code and left out frameborder, which is obsolete and fails the W3C Validator.
 - Tested in Live Server: the video plays and the player can be reached with Tab.
+
+### Head audit
+Checked every page's <head> against the course checklist: charset, viewport, title, description, canonical, favicon, stylesheet.
+
+| Page | Before | Fixed |
+|---|---|---|
+| index.html | Complete | - |
+| calendar.html | Complete | - |
+| income.html | Complete | - |
+| content.html | No description or canonical, generic title | Added both, title now "Content Planner \| Daylance" |
+| messages.html | No description or canonical, generic title | Added both, title now "Client Messages Inbox \| Daylance" |
+| result.html | No description or canonical, generic title | Added both, title now "Submission Received \| Daylance" |
+
+- All six pages already had charset and viewport.
+- Titles now follow "Specific Page Title | Site Name", matching the pages that were already complete, so the page topic shows first in browser tabs and search results.
+- Descriptions summarize what each page does for a freelancer, written as a search-result summary rather than a keyword list.
+- Canonical links point at each page's GitHub Pages address.
