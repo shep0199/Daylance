@@ -16,14 +16,14 @@ I started at 320px and widened the browser slowly, noting where the layout stopp
 
 ## Small-screen decisions (not shown in the mockup)
 - **Header:** the name stacks above the nav on phones, and links wrap instead of shrinking, so all 5 pages stay easy to tap.
-- **Cards:** 1 column on phones instead of a sideways scroll, keeping the same order as desktop. Phone cards are white with a thin border, like my phone mockup.
+- **Cards:** 1 column on phones instead of a sideways scroll, keeping the same order as desktop, with a thin Muted border so each card stays defined.
 - **Recent Messages:** spans 2 columns from 600px so the grid has no empty gap, then becomes a tall right-hand column from 880px.
 - **Form:** fields are full width so they're easy to tap. Radio options stack one per row so a label never gets split from its button.
 - **Table:** stays a table on phones. At 320px all 4 columns still fit, so no horizontal scroll was needed. Text is left-aligned to match the page.
 - **100dvh:** used `min-height: 100dvh` on the wrapper so the footer stays at the bottom of short pages.
 
 ## Fluid sizing
-- Site heading uses `clamp(1.75rem, 1rem + 3vw, 2.75rem)`.
+- Site heading originally used `clamp(1.75rem, 1rem + 3vw, 2.75rem)`. Replaced in Week 12 by the fixed 3-size type scale (see Week 12).
 - Intro text and forms are capped at `max-width: 65ch`.
 - `img { max-width: 100%; height: auto; }` applied site-wide.
 
@@ -70,7 +70,7 @@ Both forms use method="post" because they send new data that includes client det
 
 - One external stylesheet (style.css) linked from all 6 pages, with `box-sizing: border-box` set globally.
 - Typography: system font stack ending in `sans-serif`, all font sizes in `rem`, `line-height` 1.6 for body text and 1.2 for headings.
-- Colour palette: warm whites with navy text, documented at the top of style.css with names by job (Ink, Muted, Page, Surface, Card, Brand...). Every text/background pair, plus hover and focus states, was checked with the WebAIM contrast checker and passes AA. I changed the focus outline from #f59e0b to #b45309, because the lighter amber was only about 2:1 on white and focus outlines need 3:1.
+- Colour palette: 5 colours named by job (Page, Card, Text, Muted, Brand), cut down from 13 in Week 12. Every pair is documented with its contrast ratio at the top of style.css.
 - Grid: page layout on `.wrapper` (header / main / footer), dashboard cards, upcoming posts, and forms.
 - Flexbox: header, nav links, welcome section, Recent Messages rows, empty uploads box.
 - Mobile-first: `min-width` queries only, at 600, 720 and 880px, each chosen from where the content broke (see Breakpoints above).
@@ -80,7 +80,7 @@ Both forms use method="post" because they send new data that includes client det
 - **Flexbox for the nav bar:** the links are one row of items with different widths that just need to sit side by side and wrap on small screens. That's a one-dimensional problem, so Flexbox with `flex-wrap` and `gap` fits, and there are no columns to line up.
 
 ### How the palette works on a new page
-The colours are named by job, so a page I haven't built (for example, a Settings or Invoice page) would use them the same way: Page for the background, Surface for panels and inputs, Card for grouped content, Ink for headings and text, Muted for helper text, Brand for the main button, and Brand tint for the selected item. No new colours would be needed, and every pair is already checked.
+The colours are named by job, so a page I haven't built (for example, a Settings or Invoice page) would use them the same way: Page for the background and tiles, Card for grouped content, Text for headings and body text, Muted for helper text and borders, and Brand for the main button and current page. No new colours would be needed, and every pair is already checked.
 
 ### Week 8 testing
 - Chrome DevTools: all 6 pages checked from 320px to 1440px, no horizontal scroll.
@@ -396,7 +396,7 @@ Checked every transition against the brief: does it show a state change, a respo
 ## MTM1511 Week 13: Advanced HTML Patterns
 
 ### Embed
--  Added a "Content Tips" section to content.html with a YouTube tutorial on building a monthly content calendar and generating content ideas, because the Content page is where users plan the videos they make for clients.
+- Added a "Content Tips" section to content.html with a YouTube tutorial on building a monthly content calendar and generating content ideas, because the Content page is where users plan the videos they make for clients.
 - The iframe has a title that describes the video, the same job alt text does for an image, so screen reader users know what the embed is before entering it.
 - loading="lazy" because the video sits at the bottom of the page, so it doesn't slow the first load.
 - Wrapped the iframe in div.video-wrapper. The iframe's width and height are fixed pixels and don't keep a ratio on their own, so the wrapper is what will hold 16:9 in CSS.
@@ -504,3 +504,10 @@ The dashboard cards only had headings, so I filled each one with the content fro
 - **October 2026 mini calendar:** a <table> with scope="col" weekday headings, labelled by the card heading with aria-labelledby. Starts on Monday like my sketch. Task days (28-30) have a Text circle, hidden ", task" text for screen readers, and a note under the table. The site-wide table styles are overridden only inside .mini-calendar.
 - **Recent Messages:** turned into a connected-apps inbox. Each app has a letter icon (aria-hidden so screen readers only hear the heading), the client name, and an unread count pill. This answers the peer feedback about read vs unread messages, using text instead of a coloured dot. All text on the Brand card is Page (4.80:1 light, 10.54:1 dark), including the View all messages link in every state.
 - **Layout:** the desktop grid now fills row by row with Recent Messages pinned to the right column (grid-column: 3; grid-row: 1 / span 2), so similar-height cards share a row and the Tab order matches the visual order. I moved the HTML rather than using CSS order for the same reason.
+- This resolves the Week 13 judgment call: every dashboard card now has real content, and the Quick Actions, To Do List, Upcoming Tasks and Recent Messages cards all contain focusable links or checkboxes, so their focus-within lift is earned.
+
+## Calendar and Messages pages (peer feedback)
+- **Calendar:** peer review said the Your Week table should stand out more. Moved it above the Add an Event form and wrapped both in a new .split layout: stacked on phones (table first), two equal columns from 880px. On desktop the table is position: sticky, so it stays in view while scrolling the long form.
+- **Messages:** peer review suggested a read vs unread indicator. Unread messages now have a "New" badge in their heading: Page text on Brand (4.80:1 light, 10.54:1 dark), the same pairing as the current nav link. It's a word, not a coloured dot, so colour is never the only signal, and screen readers hear it as part of the heading.
+- Message and post tiles now use the Band tint (the header and footer colour) plus the resting card shadow, so they stand out from the Page background. Text on Band 13.38:1, Muted on Band 5.85:1 in light mode.
+- Deliberately left: a jump link to the table on the Calendar page, because moving the table to the top solved the same problem without adding another link.

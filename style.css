@@ -627,18 +627,34 @@ main>section+.split {
     max-width: 65ch;
 }
 
-/* Message and post tiles on the Messages and Content pages */
+/* Message and post tiles on the Messages and Content pages.
+   Band background (the header and footer tint) plus the resting shadow lifts them off the Page background.
+   Text on Band 13.38:1 light, 13.72:1 dark. Muted on Band 5.85:1 light, 8.49:1 dark. */
 .tile-list article {
     margin-bottom: var(--space-md);
     padding: var(--space-md);
-    background-color: var(--colour-page);
+    background-color: var(--colour-band);
     border: var(--border-width) solid var(--colour-muted);
     border-radius: var(--radius-tile);
+    box-shadow: var(--shadow-rest);
 }
 
 .tile-list article p:last-child {
     color: var(--colour-muted);
     margin-bottom: 0;
+}
+
+/* Unread badge on the Messages page (peer feedback: read vs unread).
+   Page text on Brand, the same pairing as the current nav link (4.80:1 light, 10.54:1 dark).
+   The word "New" means colour is never the only signal, and screen readers hear it in the heading. */
+.badge {
+    display: inline-block;
+    margin-left: var(--space-xs);
+    padding: 0 var(--space-sm);
+    background-color: var(--colour-brand);
+    color: var(--colour-page);
+    border-radius: var(--radius-control);
+    font-weight: 600;
 }
 
 /* Grid use 2: upcoming posts fill as many columns as fit */
