@@ -1,6 +1,9 @@
 # Daylance
-MTM1544 Week 7:
-## Breakpoints (found by widening the browser in Chrome DevTools)
+A freelancer organizer that keeps schedules, clients, income, content and messages in one place, because a freelancer's work is usually scattered across many apps.
+
+## MTM1544 Week 7
+
+### Breakpoints (found by widening the browser in Chrome DevTools)
 
 I started at 320px and widened the browser slowly, noting where the layout stopped looking right.
 
@@ -12,7 +15,7 @@ I started at 320px and widened the browser slowly, noting where the layout stopp
 ## Container query
 - `.card` is a container (`container-type: inline-size`, `container-name: card`).
 - At 500px+ card width, the card's items sit side by side using Grid.
-- Tested in two spots: from 600-879px, Recent Messages spans 2 columns (wide spot), so its 4 messages sit in a row, while the other cards (narrow spots) stay stacked at the same screen width.
+- Tested in two spots: from 600-879px, Recent Messages spans 2 columns (wide spot), so its messages sit in a 2-column grid, while the other cards (narrow spots) stay stacked at the same screen width.
 
 ## Small-screen decisions (not shown in the mockup)
 - **Header:** the name stacks above the nav on phones, and links wrap instead of shrinking, so all 5 pages stay easy to tap.
@@ -32,12 +35,10 @@ I started at 320px and widened the browser slowly, noting where the layout stopp
 - **Second browser:** Safari on Mac (I normally use Chrome).
 - **Chrome DevTools:** checked every width from 320px to 1440px with no horizontal scroll.
 
-A freelancer organizer that keeps schedules, clients, income, content and messages in one place, because a freelancer's work is usually scattered across many apps.
-
 ## MTM1511 Midterm: Multi-Page Site
 
 ### Pages
-- index.html: Home dashboard (profile avatar, welcome, mini calendar, tasks, recent messages)
+- index.html: Home dashboard (profile avatar, welcome, Quick Actions, To Do List, Upcoming Tasks, October mini calendar, Recent Messages)
 - calendar.html: Add an Event form and a table of upcoming events
 - messages.html: Recent client messages and a Send a Message form (the site's contact form)
 - income.html: Table of client payments with a total
