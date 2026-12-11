@@ -359,6 +359,49 @@ cards have a thin muted border; on desktop the border is transparent until hover
     color: var(--colour-text);
 }
 
+/* Lists inside a card span the full card width, under the heading */
+.card-inner>ul {
+    grid-column: 1 / -1;
+}
+
+/* Quick actions: shortcut links in a grid that fits as many columns as there's room for, no media query needed.
+   Page tiles with Text, because Muted and Brand text fail on Card. */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+        /* Flex centres the label both ways, and height: 100% makes every button
+           fill its grid row, so they all match even if one label wraps */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        padding: var(--space-sm) var(--space-md);
+        background-color: var(--colour-page);
+        color: var(--colour-text);
+        border: var(--border-width) solid var(--colour-muted);
+        border-radius: var(--radius-control);
+        font-weight: 600;
+        text-decoration: none;
+
+        /* Same hover as the form buttons: Text background, Page text */
+        transition:
+            background-color var(--motion-duration) var(--motion-ease),
+            color var(--motion-duration) var(--motion-ease);
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--colour-text);
+            color: var(--colour-page);
+        }
+    }
+}
+
 /* Responsive layout observation: At approximately 528px, the navigation becomes cramped as the site name and links sit too close together. The cards wrap into a single column as intended. */
 
 /* Recent messages */
