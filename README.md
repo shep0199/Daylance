@@ -511,3 +511,12 @@ The dashboard cards only had headings, so I filled each one with the content fro
 - **Messages:** peer review suggested a read vs unread indicator. Unread messages now have a "New" badge in their heading: Page text on Brand (4.80:1 light, 10.54:1 dark), the same pairing as the current nav link. It's a word, not a coloured dot, so colour is never the only signal, and screen readers hear it as part of the heading.
 - Message and post tiles now use the Band tint (the header and footer colour) plus the resting card shadow, so they stand out from the Page background. Text on Band 13.38:1, Muted on Band 5.85:1 in light mode.
 - Deliberately left: a jump link to the table on the Calendar page, because moving the table to the top solved the same problem without adding another link.
+
+### Final testing pass (Dec 11, 2026)
+- **W3C Nu validator (v26.12.9):** all 6 pages 0 errors after removing 2 stray closing tags left on calendar.html from moving the table. content.html keeps the documented sandbox warning. style.css: only the 3 container query lines the validator doesn't support yet; color-mix() passes.
+- **axe-core accessibility scan:** 0 violations on all 6 pages in both light and dark mode (WCAG 2.2 AA plus best practices), including colour contrast.
+- **Keyboard:** skip link is the first Tab stop on every page, focus order matches the visual order (including the reordered dashboard and Calendar layouts), and every control shows the 3px Text outline. Date and time fields Tab through their month, day and year parts, which is the browser's built-in behaviour.
+- **Reduced motion:** with reduce on, transitions drop to near zero and cards don't lift on hover.
+- **Responsive:** checked every width from 300 to 1400px in 10px steps. Found and fixed 2 overflows: the Income table at 320px (halved cell side padding below 600px) and the Recent Messages unread pills from 600-879px (gave the wide card a 2-column grid in the container query). Now no horizontal scroll at any width.
+- **Touch targets:** everything under 24px is either an inline link in a sentence (exempt) or a checkbox or radio with a clickable label.
+- **Real phone (iPhone 13, Safari, live GitHub Pages site):** every page reachable in one tap from the nav, no horizontal scroll, text readable without zooming, Quick Actions, checkboxes and FAQ questions easy to tap, and the video plays with captions on.
