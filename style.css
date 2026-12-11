@@ -501,19 +501,61 @@ cards have a thin muted border; on desktop the border is transparent until hover
     gap: var(--space-sm);
 }
 
-/* The icon square from my mockup, drawn with a pseudo-element */
-.card-messages article::before {
-    content: "";
+/* App icon square from my mockup, now showing which app each message came from.
+   Brand letter on Page: 4.80:1 light, 10.54:1 dark. */
+.app-icon {
+    display: grid;
+    place-items: center;
     width: 2.5rem;
     height: 2.5rem;
     flex-shrink: 0;
     background-color: var(--colour-page);
+    color: var(--colour-brand);
     border: var(--border-width) solid var(--colour-muted);
     border-radius: var(--radius-icon);
+    font-weight: 800;
 }
 
-.card-messages h3 {
+/* Summary line under the heading spans the full card */
+.card-messages .card-inner>p {
+    grid-column: 1 / -1;
+}
+
+/* Unread count, pushed to the right edge. Text, not just a coloured dot,
+   so colour is never the only signal (peer feedback: read vs unread).
+   Text on Page: 14.98:1. */
+.card-messages .unread {
+    margin-left: auto;
+    padding: 0 var(--space-sm);
+    background-color: var(--colour-page);
+    color: var(--colour-text);
+    border-radius: var(--radius-control);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.card-messages h3,
+.card-messages p {
     margin: 0;
+}
+
+/* The link on the Brand card stays Page in every state, because Text on Brand fails (3.12:1).
+   Page on Brand passes at 4.80:1 light, 10.54:1 dark. The underline still thickens on hover and focus. */
+.card-highlight a,
+.card-highlight a:hover,
+.card-highlight a:focus-visible {
+    color: var(--colour-page);
+}
+
+/* Link sits under the messages, full width */
+.card-messages .card-inner>a {
+    grid-column: 1 / -1;
+    margin-top: var(--space-sm);
+}
+
+/* More space between messages than the default card gap, so each one reads as its own row */
+.card-messages .card-inner {
+    row-gap: var(--space-md);
 }
 
 /* Inner pages */
