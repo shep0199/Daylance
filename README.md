@@ -428,3 +428,8 @@ Checked every page's <head> against the course checklist: charset, viewport, tit
 - "Will scheduled posts show up on my calendar?" is nested inside "Can I schedule posts from this page?" because it's a natural follow-up, and it only appears once the parent is open.
 - Didn't use the name attribute (exclusive accordion) because it isn't widely supported yet.
 - Tested with no scripting: the open panel starts expanded, every question opens and closes by click and by Enter/Space from the keyboard, and the nested question only shows inside its open parent.
+
+### Responsive embed
+- Gave .video-wrapper aspect-ratio: 16 / 9 and set the iframe to fill it with width and height 100%, overriding its fixed 560x315 so it no longer overflows on phones.
+- border: 0 replaces the obsolete frameborder attribute.
+- Tested in DevTools device toolbar at 375px, 768px and 1280px: the video holds 16:9 at every width with no horizontal scroll.
