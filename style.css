@@ -824,7 +824,7 @@ caption,
 th,
 td {
     text-align: left;
-    padding: var(--space-sm);
+    padding: var(--space-sm) var(--space-xs);
 }
 
 caption {
@@ -968,6 +968,14 @@ summary:focus-visible {
     .card-messages {
         grid-column: span 2;
     }
+
+    /* Full cell padding once there's room. On the smallest phones the side padding is halved
+       so the 4-column Income table fits at 320px without sideways scrolling. */
+    caption,
+    th,
+    td {
+        padding: var(--space-sm);
+    }
 }
 
 /* 720px: header goes side by side. Was 600px, but with padding on the nav links they wrapped onto 2 rows next to "Daylance" until about 700px. */
@@ -1025,6 +1033,11 @@ summary:focus-visible {
 
     .card-messages article {
         grid-column: auto;
+    }
+
+    /* Wide Recent Messages card: messages sit in 2 columns, each wide enough for icon, name and unread pill */
+    .card-messages .card-inner {
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
     }
 }
 
