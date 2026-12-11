@@ -419,3 +419,12 @@ Checked every page's <head> against the course checklist: charset, viewport, tit
 - Titles now follow "Specific Page Title | Site Name", matching the pages that were already complete, so the page topic shows first in browser tabs and search results.
 - Descriptions summarize what each page does for a freelancer, written as a search-result summary rather than a keyword list.
 - Canonical links point at each page's GitHub Pages address.
+
+### FAQ
+- Added a Frequently Asked Questions section to content.html with 4 questions built with <details> and <summary>, the browser's own disclosure widget, so no JavaScript is needed.
+- Questions come from what my site map says the Content Planning page does: content ideas, uploads, multiple clients and scheduling into the main calendar.
+- <summary> is the first child of every <details>, so the question stays visible when closed.
+- "What is the Content page for?" uses open so the most basic question is answered on page load.
+- "Will scheduled posts show up on my calendar?" is nested inside "Can I schedule posts from this page?" because it's a natural follow-up, and it only appears once the parent is open.
+- Didn't use the name attribute (exclusive accordion) because it isn't widely supported yet.
+- Tested with no scripting: the open panel starts expanded, every question opens and closes by click and by Enter/Space from the keyboard, and the nested question only shows inside its open parent.
