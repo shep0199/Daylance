@@ -481,3 +481,11 @@ Validated every page with the W3C Markup Validator after all Week 13 changes.
 - Searched style.css for # afterwards: only hex colour values remain.
 - Fixed a missing comma in the focus rule that turned summary:focus-visible into a descendant selector, which had removed the focus outline from textareas and FAQ questions. Tested both with Tab afterwards.
 - Clicked through every page in Live Server: the site looks identical to before.
+
+### Header and footer contrast (peer feedback)
+- Peer review said the main navigation needed more contrast to stand out and that the header and footer should be more separated from the main content. Agreed, since the nav is the anchor of every page.
+- First tried a rounded Card-coloured band inside the wrapper, but it didn't reach the edges of the screen and the Card colour was too heavy next to the dashboard cards, so it competed with the content instead of framing it.
+- Final version: full-width bands in a new --colour-band token, mixed from 20% Card into Page with color-mix(). It's derived from existing tokens, so the palette stays at 5 colours, and it updates in dark mode automatically. A Muted border separates each band from the page.
+- Made .wrapper full width and moved the 75rem limit into a shared padding-inline rule on the header, main and footer: max(var(--space-md), calc((100% - 75rem) / 2)). The bands run edge to edge while the content still lines up at 75rem, with at least md padding on small screens.
+- Band works out to #E9E1DE light and #282321 dark. Text on Band passes at 12.48:1 light and 13.72:1 dark. Brand text on Band would only be 3.99:1 in light mode (fails 4.5:1), so footer text and links use Text and stay underlined. The current-page pill (Page on Brand) is unchanged at 4.80:1 light and 10.54:1 dark, and the pill shape stands out from the Band at 3.99:1 light (passes 3:1 for UI).
+- Tested in light and dark mode, at 375px with no horizontal scroll, and with keyboard focus on every nav and footer link.

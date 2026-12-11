@@ -8,6 +8,7 @@
     Text    #1B1F3B   #F5F0EC   text, headings, focus, hover borders, button hover
     Muted   #5E5850   #C7BEB7   secondary text, placeholders, all borders
     Brand   #247A6D   #8DDCC8   buttons, links, radio, current nav, highlighted card
+    Band    20% Card mixed into Page (not a new colour): header and footer
 
     Rules
     Text on a Brand background uses Page, because Text on Brand
@@ -44,6 +45,10 @@
     --colour-text: #1B1F3B;
     --colour-muted: #5E5850;
     --colour-brand: #247A6D;
+
+    /* Band: a light tint mixed from Card and Page for the header and footer.
+       Derived from existing tokens, so it's not a 6th colour, and it follows dark mode automatically. */
+    --colour-band: color-mix(in srgb, var(--colour-card) 20%, var(--colour-page));
 
     /* Spacing, on a consistent scale */
     --space-xs: 0.25rem;
@@ -168,18 +173,24 @@ img {
 
 /*  Wrapper */
 
-/* Grid page layout: header, main and footer stacked in 3 rows. main gets 1fr so the footer stays at the bottom on short pages. */
+/* Grid page layout: header, main and footer stacked in 3 rows. main gets 1fr so the footer stays at the bottom on short pages.
+   Full width, so the header and footer bands can run edge to edge. */
 .wrapper {
     display: grid;
     grid-template-rows: auto 1fr auto;
     min-height: 100dvh;
-    max-width: 75rem;
-    margin: 0 auto;
-    padding: 0 var(--space-md);
+}
+
+/* Content still lines up at 75rem max: the side padding grows to fill the extra space on wide screens.
+   max() keeps at least md padding on small screens. */
+.site-header,
+main,
+footer {
+    padding-inline: max(var(--space-md), calc((100% - 75rem) / 2));
 }
 
 main {
-    padding: var(--space-lg) 0 var(--space-xl);
+    padding-block: var(--space-lg) var(--space-xl);
 }
 
 /* Space between sections on every page */
@@ -190,13 +201,16 @@ main>section+.cards {
 
 /* Navigation bar */
 
-/* Flexbox use 1, mobile base: site name stacked above the links */
+/* Flexbox use 1, mobile base: site name stacked above the links.
+   Full-width Band background (from peer feedback) separates the nav from the page,
+   with a Muted line underneath for definition. */
 .site-header {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-sm);
-    padding: var(--space-md) 0;
+    padding-block: var(--space-md);
+    background-color: var(--colour-band);
     border-bottom: var(--border-width) solid var(--colour-muted);
 }
 
@@ -636,10 +650,17 @@ tfoot td {
 
 /* Footer */
 
+/* Same full-width Band as the header, so the page content sits between two anchors.
+   Brand links fail on the Band, so footer text and links use Text. Links stay underlined. */
 footer {
-    padding: var(--space-lg) 0;
+    padding-block: var(--space-lg);
+    background-color: var(--colour-band);
     border-top: var(--border-width) solid var(--colour-muted);
-    color: var(--colour-muted);
+    color: var(--colour-text);
+}
+
+footer a {
+    color: var(--colour-text);
 }
 
 /* Accessibility */
