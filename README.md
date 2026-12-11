@@ -472,3 +472,12 @@ Validated every page with the W3C Markup Validator after all Week 13 changes.
 - Questions change from Text to Brand on hover and focus (4.80:1 light, 10.54:1 dark). The transition names only color and uses the motion tokens, so the reduced-motion guard covers it.
 - Added summary:focus-visible to the site-wide focus rule, so FAQ questions get the same 3px Text outline as every other control.
 - Tested: keyboard-only (Tab, Enter, Space), light and dark mode, and 375px width with no horizontal scroll.
+
+### ID hooks to classes
+- The stylesheet was styling 12 IDs. Replaced every one with a class, so no IDs are used as styling hooks. The id attributes stay in the HTML but nothing in the CSS targets them.
+- Merged the four page intro IDs into one .page-intro class and the two form section IDs into .form-section, so a new page gets the intro styling just by adding the class, without editing the stylesheet.
+- Split the shared tile style (.tile-list, used on Messages and Content) from the grid layout only the Content page uses (.post-grid).
+- Other swaps: #welcome to .welcome, #messages to .card-messages (matching the existing .card-highlight naming), #empty-state to .empty-state, #results to .confirmation.
+- Searched style.css for # afterwards: only hex colour values remain.
+- Fixed a missing comma in the focus rule that turned summary:focus-visible into a descendant selector, which had removed the focus outline from textareas and FAQ questions. Tested both with Tab afterwards.
+- Clicked through every page in Live Server: the site looks identical to before.
