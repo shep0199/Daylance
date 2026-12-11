@@ -396,7 +396,7 @@ Checked every transition against the brief: does it show a state change, a respo
 ## MTM1511 Week 13: Advanced HTML Patterns
 
 ### Embed
-- Added a "Content Tips" section to content.html with a YouTube tutorial on planning a month of social media content, because the Content page is where users plan the videos they make for clients.
+-  Added a "Content Tips" section to content.html with a YouTube tutorial on building a monthly content calendar and generating content ideas, because the Content page is where users plan the videos they make for clients.
 - The iframe has a title that describes the video, the same job alt text does for an image, so screen reader users know what the embed is before entering it.
 - loading="lazy" because the video sits at the bottom of the page, so it doesn't slow the first load.
 - Wrapped the iframe in div.video-wrapper. The iframe's width and height are fixed pixels and don't keep a ratio on their own, so the wrapper is what will hold 16:9 in CSS.
@@ -456,3 +456,11 @@ Validated every page with the W3C Markup Validator after all Week 13 changes.
 
 - content.html shows one validator warning (not an error) for using allow-scripts with allow-same-origin. Kept both because the YouTube player won't play without them, and since the embed comes from YouTube's origin, not mine, it can't remove its own sandbox.
 - Clicked through the live site as a visitor: every page's title shows in the browser tab, the video plays with the sandbox on, and every FAQ entry opens and closes with mouse and keyboard.
+
+## Final Project: Pre-submission Checklist
+
+### Captions
+- The original embed (Modern Millie) only had auto-generated English captions, which don't meet the "real captions" requirement, so I swapped it for "How to Create Monthly Content Calendar & Generate Content Ideas as a Social Media Manager" by Shara Obligar, which has creator-written English captions.
+- Confirmed under Settings > Subtitles/CC that it lists "English (United States)", not only "English (auto-generated)".
+- Added ?cc_load_policy=1 to the embed src so captions show by default.
+- Tested in Live Server: captions appear as soon as the video starts, and the video still plays with the sandbox on.
