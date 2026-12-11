@@ -396,12 +396,20 @@ Checked every transition against the brief: does it show a state change, a respo
 ## MTM1511 Week 13: Advanced HTML Patterns
 
 ### Embed
-- Added a "Content Tips" section to content.html with a YouTube tutorial on [your video topic], because the Content page is where users plan the videos they make for clients.
+- Added a "Content Tips" section to content.html with a YouTube tutorial on planning a month of social media content, because the Content page is where users plan the videos they make for clients.
 - The iframe has a title that describes the video, the same job alt text does for an image, so screen reader users know what the embed is before entering it.
 - loading="lazy" because the video sits at the bottom of the page, so it doesn't slow the first load.
 - Wrapped the iframe in div.video-wrapper. The iframe's width and height are fixed pixels and don't keep a ratio on their own, so the wrapper is what will hold 16:9 in CSS.
 - Copied only the src from YouTube's embed code and left out frameborder, which is obsolete and fails the W3C Validator.
 - Tested in Live Server: the video plays and the player can be reached with Tab.
+
+### Sandbox
+- Added sandbox to the iframe so the YouTube embed only gets the permissions it needs, instead of running with every default permission.
+- allow-scripts: the YouTube player needs JavaScript to run.
+- allow-same-origin: lets the player use its own cookies and storage. The video won't play without it.
+- allow-presentation: keeps the fullscreen button working.
+- Left out allow-popups, allow-forms and the other tokens because the video doesn't need them. Clicking "Watch on YouTube" inside the player does nothing, which shows popups are blocked.
+- Tested in Live Server: the video plays, fullscreen works, and "Watch on YouTube" is blocked.
 
 ### Head audit
 Checked every page's <head> against the course checklist: charset, viewport, title, description, canonical, favicon, stylesheet.
@@ -433,3 +441,18 @@ Checked every page's <head> against the course checklist: charset, viewport, tit
 - Gave .video-wrapper aspect-ratio: 16 / 9 and set the iframe to fill it with width and height 100%, overriding its fixed 560x315 so it no longer overflows on phones.
 - border: 0 replaces the obsolete frameborder attribute.
 - Tested in DevTools device toolbar at 375px, 768px and 1280px: the video holds 16:9 at every width with no horizontal scroll.
+
+### Final validation
+Validated every page with the W3C Markup Validator after all Week 13 changes.
+
+| Page | Errors |
+|---|---|
+| index.html | 0 |
+| calendar.html | 0 |
+| messages.html | 0 |
+| income.html | 0 |
+| content.html | 0 |
+| result.html | 0 |
+
+- content.html shows one validator warning (not an error) for using allow-scripts with allow-same-origin. Kept both because the YouTube player won't play without them, and since the embed comes from YouTube's origin, not mine, it can't remove its own sandbox.
+- Clicked through the live site as a visitor: every page's title shows in the browser tab, the video plays with the sandbox on, and every FAQ entry opens and closes with mouse and keyboard.
