@@ -464,3 +464,11 @@ Validated every page with the W3C Markup Validator after all Week 13 changes.
 - Confirmed under Settings > Subtitles/CC that it lists "English (United States)", not only "English (auto-generated)".
 - Added ?cc_load_policy=1 to the embed src so captions show by default.
 - Tested in Live Server: captions appear as soon as the video starts, and the video still plays with the sandbox on.
+
+### FAQ styling
+- Added class="faq" to the FAQ section as the styling hook instead of its ID.
+- Each <details> is a tile using the same tokens as the message and post tiles (Page background, Muted border, tile radius, md spacing), so it reads as part of the same system with no new values.
+- <summary> has md padding top and bottom, making each question row about 57px tall, above the 44px touch target from the Week 10 module.
+- Questions change from Text to Brand on hover and focus (4.80:1 light, 10.54:1 dark). The transition names only color and uses the motion tokens, so the reduced-motion guard covers it.
+- Added summary:focus-visible to the site-wide focus rule, so FAQ questions get the same 3px Text outline as every other control.
+- Tested: keyboard-only (Tab, Enter, Space), light and dark mode, and 375px width with no horizontal scroll.
