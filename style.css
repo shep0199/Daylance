@@ -559,6 +559,13 @@ cards have a thin muted border; on desktop the border is transparent until hover
     font-weight: 800;
 }
 
+/* Lucide line icons inside the app squares, sized to fit. They draw in currentColor (Brand), so they follow dark mode.
+   Brand on Page is 4.80:1 light, 10.54:1 dark, above the 3:1 needed for graphics. */
+.app-icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
 /* Summary line under the heading spans the full card */
 .card-messages .card-inner>p {
     grid-column: 1 / -1;

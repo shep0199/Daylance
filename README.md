@@ -58,6 +58,7 @@ I started at 320px and widened the browser slowly, noting where the layout stopp
 ### Image credits
 - Profile avatar by WandererCreative from Pixabay: https://pixabay.com/vectors/blank-profile-picture-mystery-man-973460/
 - Folder icon by janjf93 from Pixabay: https://pixabay.com/vectors/folder-flat-design-icon-symbol-2103508/
+- App icons (mail, message-circle, users-round, camera) from Lucide: https://lucide.dev (ISC licence)
 
 ### Accessibility and validation testing (Nov 8, 2026)
 - Keyboard test: PASSED on all 6 pages. Skip link appears on the first Tab, focus is visible on every link and form control, and both forms submit using only the keyboard.
@@ -506,6 +507,7 @@ The dashboard cards only had headings, so I filled each one with the content fro
 - **Recent Messages:** turned into a connected-apps inbox. Each app has a letter icon (aria-hidden so screen readers only hear the heading), the client name, and an unread count pill. This answers the peer feedback about read vs unread messages, using text instead of a coloured dot. All text on the Brand card is Page (4.80:1 light, 10.54:1 dark), including the View all messages link in every state.
 - **Layout:** the desktop grid now fills row by row with Recent Messages pinned to the right column (grid-column: 3; grid-row: 1 / span 2), so similar-height cards share a row and the Tab order matches the visual order. I moved the HTML rather than using CSS order for the same reason.
 - This resolves the Week 13 judgment call: every dashboard card now has real content, and the Quick Actions, To Do List, Upcoming Tasks and Recent Messages cards all contain focusable links or checkboxes, so their focus-within lift is earned.
+- Replaced the app letters in the Recent Messages squares with line icons from Lucide, so each app is recognisable at a glance. They draw in currentColor, so they follow dark mode, and stay aria-hidden because each heading already names the app.
 
 ### Calendar and Messages pages (peer feedback)
 - **Calendar:** peer review said the Your Week table should stand out more. Moved it above the Add an Event form and wrapped both in a new .split layout: stacked on phones (table first), two equal columns from 880px. On desktop the table is position: sticky, so it stays in view while scrolling the long form.
