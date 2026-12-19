@@ -45,7 +45,10 @@
         <main id="main-content" tabindex="-1">
             <!-- Welcome heading -->
             <section id="welcome" class="welcome">
-                <img src="images/profile-avatar.jpeg" alt="Your profile picture" width="64" height="64">
+                <!-- srcset with 1x/2x: the avatar always shows at 64px, so x descriptors fit better than w and sizes. Retina screens get the sharp 128px copy -->
+                <img src="images/profile-avatar.jpeg"
+                    srcset="images/profile-avatar.jpeg 1x, images/profile-avatar-2x.jpeg 2x" alt="Your profile picture"
+                    width="64" height="64">
                 <h1>Dashboard</h1>
                 <p>Welcome back! Here's what's happening this week.</p>
             </section>
