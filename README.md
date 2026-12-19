@@ -52,13 +52,14 @@ I started at 320px and widened the browser slowly, noting where the layout stopp
 - The Home page shows a default profile avatar that users would later replace with their own photo.
 
 ### Folders and files
-- images/: profile-avatar.jpeg and folder-icon.png, both credited in the footer of the page that uses them
+- images/: profile-avatar.jpeg, profile-avatar-2x.jpeg, folder-icon.png and og-calendar-image.jpeg
 - style.css: all styles for the site
 
 ### Image credits
 - Profile avatar by WandererCreative from Pixabay: https://pixabay.com/vectors/blank-profile-picture-mystery-man-973460/
 - Folder icon by janjf93 from Pixabay: https://pixabay.com/vectors/folder-flat-design-icon-symbol-2103508/
 - App icons (mail, message-circle, users-round, camera) from Lucide: https://lucide.dev (ISC licence)
+- Open Graph preview image: designed by me in Canva
 
 ### Accessibility and validation testing (Nov 8, 2026)
 - Keyboard test: PASSED on all 6 pages. Skip link appears on the first Tab, focus is visible on every link and form control, and both forms submit using only the keyboard.
@@ -460,6 +461,26 @@ Validated every page with the W3C Markup Validator after all Week 13 changes.
 - Clicked through the live site as a visitor: every page's title shows in the browser tab, the video plays with the sandbox on, and every FAQ entry opens and closes with mouse and keyboard.
 
 ## Final Project: Pre-submission Checklist
+
+### Images
+
+| Image | Before | After | Shown at |
+|---|---|---|---|
+| og-calendar-image | 911 KB PNG | 59 KB JPEG | Share previews only (1200x630) |
+| profile-avatar | 2 KB (64x64) | 2 KB 1x + 2 KB 2x (128x128) | 64px |
+| folder-icon | 4 KB PNG (96x85) | No change | 3.75rem (60px) |
+
+Total image weight went from about 917 KB to 67 KB.
+
+- **Open Graph image:** it was 911 KB, more than the rest of the site put together. Converted it to JPEG at actual size, so it stays 1200x630 to match og:image:width and og:image:height. It's now 59 KB, about 94% smaller, with no visible difference. Used JPEG rather than WebP because not every site reads WebP in share previews. Renaming it from .png to .jpeg meant updating the og:image tag and the SEO comment on calendar.html. I searched the project for the old name afterwards and found 0 results. The Facebook Sharing Debugger shows the new image after Scrape Again.
+- **Avatar (srcset):** the avatar was 64x64 and shows at 64px, so it looked soft on my Mac and iPhone, which use 2 screen pixels per CSS pixel. I added a 128x128 copy made from the original Pixabay file, not upscaled from the small one, and used srcset with 1x and 2x. I used x descriptors instead of w and sizes because the avatar is always 64px wide. w and sizes are for images that change width with the layout. Kept width and height so the space is reserved while it loads. Checked in Live Server: my retina Mac loads profile-avatar-2x.jpeg.
+- **Folder icon:** left as is. At 4 KB, a second copy wouldn't save anything noticeable, and 96px is already close to 2x its 60px display size.
+- **No loading="lazy" on images:** both images sit near the top of their pages, and lazy loading something already on screen only delays it. The YouTube iframe is lazy because it's at the bottom of the Content page.
+
+#### Alt text decisions
+- **Avatar:** alt="Your profile picture" tells the user what the image is for (their own photo spot), not what it looks like (a grey silhouette).
+- **Folder icon:** alt="" because "No content uploaded yet" right below it already says everything. Reading out "folder" would just repeat it.
+- **Lucide app icons:** inline SVGs with aria-hidden="true", because each heading already names the app.
 
 ### Captions
 - The original embed (Modern Millie) only had auto-generated English captions, which don't meet the "real captions" requirement, so I swapped it for "How to Create Monthly Content Calendar & Generate Content Ideas as a Social Media Manager" by Shara Obligar, which has creator-written English captions.
