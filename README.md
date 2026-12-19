@@ -43,7 +43,7 @@ I started at 320px and widened the browser slowly, noting where the layout stopp
 - messages.html: Recent client messages and a Send a Message form (the site's contact form)
 - income.html: Table of client payments with a total
 - content.html: Empty uploads state, upcoming posts, and content ideas
-- result.html: Confirmation page that both forms submit to. It isn't in the nav because it's only reached by submitting a form.
+- result.html: Confirmation page that both forms submit to. It isn't in the nav because it's a confirmation page, but it's linked under the Calendar form so it isn't an orphan.
 
 ### Departures from the plan
 - The brief suggests Home, About, Projects/Work and Contact pages. Daylance follows my Week 5 site map instead, using app-style pages (Calendar, Messages, Income, Content) that suit a freelancer tool.
@@ -482,6 +482,27 @@ Total image weight went from about 917 KB to 67 KB.
 - **Folder icon:** alt="" because "No content uploaded yet" right below it already says everything. Reading out "folder" would just repeat it.
 - **Lucide app icons:** inline SVGs with aria-hidden="true", because each heading already names the app.
 
+### File renames and link updates
+- **results.html to result.html (Oct 27):** both forms already used action="result.html", so the file name didn't match and every form submit would have hit a 404. Renamed the file to match the forms instead of changing two form actions, because "result" also matches the singular names used everywhere else in the site.
+- **og-calendar-image.png to og-calendar-image.jpeg (Dec 19):** changing the format changed the name. Updated the og:image tag and the SEO comment on calendar.html, then searched the whole project for "og-calendar-image.png" and got 0 results.
+- Every href, src and srcset on all 6 pages was re-checked after both renames, and each one points to a file that exists, with matching case.
+
+### Reachability (click-through, Dec 19)
+Started on the live Home page and clicked through to every page as a visitor.
+
+| Page | Path from Home | Clicks |
+|---|---|---|
+| index.html | Home page | 0 |
+| calendar.html | Nav: Calendar | 1 |
+| messages.html | Nav: Messages | 1 |
+| income.html | Nav: Income | 1 |
+| content.html | Nav: Content | 1 |
+| result.html | Nav: Calendar, then the "submission confirmation page" link under the form | 2 |
+
+- The nav is identical on all 6 pages, so every main page is 1 click from anywhere, not just from Home.
+- result.html isn't in the nav on purpose, because it's a confirmation page, not a destination. It's linked under the Calendar form so it isn't an orphan, since submitting the form on GitHub Pages gives a 405.
+- Quick Actions on Home also link straight to the Calendar and Messages forms (#add-event and #send-message).
+
 ### Captions
 - The original embed (Modern Millie) only had auto-generated English captions, which don't meet the "real captions" requirement, so I swapped it for "How to Create Monthly Content Calendar & Generate Content Ideas as a Social Media Manager" by Shara Obligar, which has creator-written English captions.
 - Confirmed under Settings > Subtitles/CC that it lists "English (United States)", not only "English (auto-generated)".
@@ -525,7 +546,7 @@ The dashboard cards only had headings, so I filled each one with the content fro
 - **To Do List:** real checkboxes, each with a matching <label for>, so clicking the text ticks the box too. Ticked tasks are crossed out, so colour is never the only signal. accent-color uses Text because Brand fails on Card.
 - **Upcoming Tasks:** the same three events as the "Your Week" table on the Calendar page, shown as calendar-style date badges (Page tiles) with the name and time beside them. Dates use <time datetime>.
 - **October 2026 mini calendar:** a <table> with scope="col" weekday headings, labelled by the card heading with aria-labelledby. Starts on Monday like my sketch. Task days (28-30) have a Text circle, hidden ", task" text for screen readers, and a note under the table. The site-wide table styles are overridden only inside .mini-calendar.
-- **Recent Messages:** turned into a connected-apps inbox. Each app has a letter an icon, the client name, and an unread count pill. This answers the peer feedback about read vs unread messages, using text instead of a coloured dot. All text on the Brand card is Page (4.80:1 light, 10.54:1 dark), including the View all messages link in every state.
+- **Recent Messages:** turned into a connected-apps inbox. Each app has an icon, the client name, and an unread count pill. This answers the peer feedback about read vs unread messages, using text instead of a coloured dot. All text on the Brand card is Page (4.80:1 light, 10.54:1 dark), including the View all messages link in every state.
 - **Layout:** the desktop grid now fills row by row with Recent Messages pinned to the right column (grid-column: 3; grid-row: 1 / span 2), so similar-height cards share a row and the Tab order matches the visual order. I moved the HTML rather than using CSS order for the same reason.
 - This resolves the Week 13 judgment call: every dashboard card now has real content, and the Quick Actions, To Do List, Upcoming Tasks and Recent Messages cards all contain focusable links or checkboxes, so their focus-within lift is earned.
 - Replaced the app letters in the Recent Messages squares with line icons from Lucide, so each app is recognisable at a glance. They draw in currentColor, so they follow dark mode, and stay aria-hidden because each heading already names the app.
@@ -546,6 +567,11 @@ The dashboard cards only had headings, so I filled each one with the content fro
 - **200% zoom:** checked all 6 pages in Chrome at 200%. Nothing clipped or overlapped and there was no horizontal scroll; the dashboard cards and the Calendar table and form stack into one column.
 - **Real phone (iPhone 13, Safari, live GitHub Pages site):** every page reachable in one tap from the nav, no horizontal scroll, text readable without zooming, Quick Actions, checkboxes and FAQ questions easy to tap, and the video plays with captions on.
 
+#### Re-check after final changes (Dec 19, 2026)
+- **W3C Nu validator (v26.12.17):** all 6 pages 0 errors after the image and nav changes. content.html keeps the documented sandbox warning. style.css: only the 3 container query lines.
+- **Keyboard:** full pass on all 6 pages with the mouse put away. Skip link first, focus visible on every stop, order matches the screen.
+- **Facebook Sharing Debugger:** after Scrape Again, the Calendar preview card shows the new JPEG, title and description. Only warning is fb:app_id.
+
 ## MTM1544 Final Reflection
 
 ### 1. What my peer raised
@@ -562,3 +588,21 @@ Although my original Card colour passed AA accessibility standards with a contra
 
 ### 5. What testing caught
 I tested my website at different screen widths between 300px and 1400px and caught two overflow issues that I had previously missed. The Income table overflowed at 320px, and the Recent Messages pills overflowed between 600px and 879px, which I fixed by halving the table's side padding below 600px and giving the wide messages card a two-column grid. The HTML validator also caught a few extra closing tags that were left behind when I rearranged the Calendar page. I tested the website on my iPhone 13 as well, rather than relying solely on the browser's responsive preview. This process showed me the importance of testing at smaller and in-between screen sizes, not just the standard mobile and desktop breakpoints.
+
+## MTM1511 Final Reflection
+
+### 1. What changed in the structure since the midterm
+At the midterm, the site had six pages, two forms and a table, but the heading structure was inconsistent. "Daylance" was the h1 on every page, so the page topic was never the main heading. I fixed this in two passes. Home, Calendar and Income were fixed first, and Messages, Content and Result in Week 12, when my audit showed the first fix only reached half the site. Every page now has one h1 that names the page, and the site name is a paragraph. The SEO weeks gave every page a unique title and description, and added a canonical link, Open Graph tags and Event structured data to the Calendar page. I also found that result.html was an orphan, only reachable by submitting a form, which fails on GitHub Pages, so I linked it under the Calendar form. In Week 12 I deleted an unused PDF with a non-descriptive name, removed committed .DS_Store files, and fixed a favicon 404 in the Console. Week 13 added a titled, sandboxed and responsive YouTube embed, which I later swapped for one with creator-written captions, and an FAQ built with details and summary. For the final, I filled the dashboard with real structure instead of empty cards: labelled checkboxes, a mini calendar table with scope headings, and messages marked up as articles under an h3. I also compressed the Open Graph image from 911 KB to 59 KB and added a 2x avatar with srcset.
+
+### 2. Structural peer review
+My peer review focused mostly on visual design and didn't raise any problems with headings, landmarks, alt text, links or keyboard access. So for each suggestion I looked at the structural side of the change, and I re-ran the structural checks myself afterwards (validator, keyboard pass and link check, Dec 19).
+
+| What was raised | What I changed | What I deliberately left, and why |
+|---|---|---|
+| The main navigation needs more contrast, since it's the anchor of the site | Added full-width header and footer bands in CSS only. The nav markup stayed identical on all 6 pages: a `<nav aria-label="Main">` inside `<header>`, with `aria-current="page"` marking where you are | Didn't restructure the nav (for example into a sidebar) or add a new colour. The landmarks were already correct, so the fix only needed to be visual |
+| The Your Week table on Calendar should stand out more, maybe with a jump button | Moved the table's section above the form in the HTML, not with CSS `order`. Source order, visual order, tab order and screen reader order now all match, and the table comes first on phones | No jump link. With the table at the top it would point to something already on screen, and it would add an extra Tab stop before the main content for no benefit |
+| Add a read vs. unread indicator on Messages | Added a "New" badge as real text inside each unread message's `<h3>`, so screen reader users hear it when moving through headings. The dashboard shows unread counts as text too ("2 new") | No coloured dot, because colour alone fails for colourblind users and says nothing to a screen reader. I also didn't label read messages "Read", since the missing "New" already says it and repeating a label on every tile is noise |
+| Liked that every page title has a description underneath | Nothing needed changing | Kept it on every page and merged the four separate intro IDs into one `.page-intro` class, so any new page gets the same title and description pattern without new CSS |
+
+### 3. A structural decision I'd defend
+The brief suggests Home, About, Projects and Contact pages, but I built Daylance around my Week 5 site map instead: Home, Calendar, Messages, Income and Content. Daylance is a tool, not a portfolio, so the pages follow the jobs a freelancer comes to do, not the usual pages of a business website. That's also why the contact form lives on Messages as "Send a Message", because that's where a freelancer goes to reach a client, and why result.html stays out of the nav, since it's a confirmation, not a destination. If I were asked about this in a portfolio review, I'd say the information architecture should match the user's tasks, and every nav label here is a task a freelancer does each week.
